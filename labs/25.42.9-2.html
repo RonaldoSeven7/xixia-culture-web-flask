@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分时问候</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        #greeting {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        img {
+            max-width: 300px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="greeting"></div>
+    <img id="time-image" src="#" alt="">
+    <script>
+        const now = new Date();
+        const hour = now.getHours();
+        let greeting, imageSrc;
+
+        // 判断时间段并设置对应内容
+        if (hour >= 6 && hour < 12) {
+            greeting = "上午好！";
+            imageSrc = "morning.jpg"; // 替换为实际上午图片路径
+        } else if (hour >= 12 && hour < 18) {
+            greeting = "下午好！";
+            imageSrc = "afternoon.jpg"; // 替换为实际下午图片路径
+        } else {
+            greeting = "晚上好！";
+            imageSrc = "evening.jpg"; // 替换为实际晚上图片路径
+        }
+
+        // 更新页面元素
+        document.getElementById('greeting').textContent = greeting;
+        document.getElementById('time-image').src = imageSrc;
+    </script>
+</body>
+</html>

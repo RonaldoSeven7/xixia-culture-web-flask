@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西夏历史 | 党项王朝的兴衰传奇 - 西夏文化网</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // 深红色 - 西夏文化象征色
+                        secondary: '#D2B48C', // 棕褐色 - 西夏建筑特色
+                        accent: '#4A3C2D', // 深褐色 - 辅助色
+                        neutral: '#F5F5DC', // 米白色 - 背景色
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.02);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .nav-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            .timeline-line {
+                background: linear-gradient(to bottom, #8B0000, #D2B48C);
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral font-sans text-accent">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm nav-shadow transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- 网站标志 -->
+                <a href="index.html" class="flex items-center group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-white shadow-lg group-hover:shadow-xl transition-all duration-300">
+                        <span class="text-xl md:text-2xl font-bold">夏</span>
+                    </div>
+                    <div class="ml-3">
+                        <span class="text-xl md:text-2xl font-bold text-primary">西夏文化网</span>
+                        <p class="text-xs text-gray-500 hidden md:block">传承千年文明</p>
+                    </div>
+                </a>
+
+                <!-- 主导航 -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">首页</a>
+                    <a href="history.html" class="text-primary font-medium border-b-2 border-primary">西夏历史</a>
+                    <a href="art.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏艺术</a>
+                    <a href="writing.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏文字</a>
+                    <a href="artifacts.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">文物瑰宝</a>
+                    <a href="explore.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">走进西夏</a>
+                    <a href="news.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">新闻资讯</a>
+                </nav>
+
+                <!-- 搜索和用户入口 -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="搜索历史..." class="w-48 lg:w-60 py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+
+                    <button id="loginBtn" class="px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors font-medium">
+                        <i class="fas fa-user mr-1"></i> 登录
+                    </button>
+
+                    <button id="mobileMenuBtn" class="lg:hidden text-accent hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <div class="relative md:hidden">
+                    <input type="text" placeholder="搜索历史..." class="w-full py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <a href="index.html" class="block py-2 text-accent hover:text-primary">首页</a>
+                <a href="history.html" class="block py-2 text-primary font-medium">西夏历史</a>
+                <a href="art.html" class="block py-2 text-accent hover:text-primary">西夏艺术</a>
+                <a href="writing.html" class="block py-2 text-accent hover:text-primary">西夏文字</a>
+                <a href="artifacts.html" class="block py-2 text-accent hover:text-primary">文物瑰宝</a>
+                <a href="explore.html" class="block py-2 text-accent hover:text-primary">走进西夏</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="bg-gray-50 py-4">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center space-x-2 text-sm">
+                <a href="index.html" class="text-primary hover:underline">首页</a>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+                <span class="text-gray-600">西夏历史</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- 页面标题区域 -->
+    <section class="relative bg-gradient-to-r from-primary to-primary/80 py-16 md:py-24 overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://picsum.photos/id/1015/1600/900" alt="西夏历史背景" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center text-white">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold mb-6 text-shadow">西夏历史</h1>
+                <p class="text-[clamp(1rem,2vw,1.5rem)] mb-8 max-w-3xl mx-auto text-shadow">探索党项民族建立的神秘王朝，从草原部落到中原帝国的传奇历程</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToSection('timeline')" class="px-8 py-4 bg-white text-primary rounded-lg font-medium hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-history mr-2"></i>历史时间线
+                    </button>
+                    <button onclick="scrollToSection('dynasties')" class="px-8 py-4 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+                        <i class="fas fa-crown mr-2"></i>王朝谱系
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 西夏概述 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">西夏王朝概述</h2>
+                    <p class="text-gray-600 text-lg">一个在历史长河中闪耀190年的神秘帝国</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="prose prose-lg max-w-none">
+                            <p class="text-gray-700 leading-relaxed mb-6">
+                                西夏王朝（1038-1227年），又称大夏，是由党项族建立的封建王朝。立国190年间，历经十帝，与北宋、辽（后为金）形成三足鼎立的局面，在中国西北地区创造了灿烂的文明。
+                            </p>
+                            <p class="text-gray-700 leading-relaxed mb-6">
+                                党项族原为青藏高原的古老民族，唐朝时期逐渐迁徙至黄河上游地区。经过数百年的发展，在李元昊的领导下，终于在1038年建立了属于自己的王朝，定都兴庆府（今宁夏银川）。
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 mt-8">
+                                <div class="bg-primary/10 rounded-lg p-4">
+                                    <div class="text-2xl font-bold text-primary mb-1">190年</div>
+                                    <div class="text-sm text-gray-600">王朝存续时间</div>
+                                </div>
+                                <div class="bg-primary/10 rounded-lg p-4">
+                                    <div class="text-2xl font-bold text-primary mb-1">10位</div>
+                                    <div class="text-sm text-gray-600">历代皇帝</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-first lg:order-last">
+                        <div class="relative rounded-xl overflow-hidden card-shadow hover-scale">
+                            <img src="https://picsum.photos/id/1018/600/500" alt="西夏疆域图" class="w-full h-auto">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <p class="text-white font-medium">西夏疆域最大时约83万平方公里</p>
+                                <p class="text-white/80 text-sm">包括今宁夏、甘肃大部、内蒙古西部等地区</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 党项族起源 -->
+    <section class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">党项族的起源</h2>
+                    <p class="text-gray-600 text-lg">从青藏高原走向中原的勇敢民族</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 起源阶段 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-mountain text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">青藏起源</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">党项族起源于青藏高原，是古代羌族的一支。早期以游牧为主，具有强悍的民族性格和独特的文化传统。</p>
+                        <div class="text-sm text-primary font-medium">约公元前2世纪</div>
+                    </div>
+
+                    <!-- 迁徙阶段 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-secondary/20 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-route text-2xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">东迁发展</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">唐朝时期，党项族在拓跋思恭的带领下迁至黄河上游，被唐朝册封为夏州定难军节度使，开始了汉化进程。</p>
+                        <div class="text-sm text-secondary font-medium">唐朝中后期</div>
+                    </div>
+
+                    <!-- 建国阶段 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-accent/20 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fas fa-crown text-2xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">建立王朝</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">李元昊继承祖业后，积极发展实力，最终在1038年称帝建国，国号"大夏"，史称西夏。</p>
+                        <div class="text-sm text-accent font-medium">1038年</div>
+                    </div>
+                </div>
+
+                <!-- 党项文化特色 -->
+                <div class="mt-16 bg-white rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold text-accent mb-6 text-center">党项文化特色</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-horse text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">游牧传统</h4>
+                            <p class="text-gray-600 text-sm">擅长骑射，以畜牧业为主要经济来源</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-fist-raised text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">尚武精神</h4>
+                            <p class="text-gray-600 text-sm">民风彪悍，全民皆兵，战斗力强悍</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-pray text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">佛教信仰</h4>
+                            <p class="text-gray-600 text-sm">深受佛教影响，建立了独特的佛教文化</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-handshake text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">多元融合</h4>
+                            <p class="text-gray-600 text-sm">融合汉、藏、回鹘等多种文化要素</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史时间线 -->
+    <section id="timeline" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">西夏历史时间线</h2>
+                <p class="text-gray-600 text-lg">见证190年王朝兴衰的重要历史节点</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="relative">
+                    <!-- 时间线主轴 -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-1 timeline-line h-full"></div>
+
+                    <!-- 时间线事件 -->
+                    <div class="space-y-12">
+                        <!-- 1038年 建国称帝 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-primary text-white rounded-lg p-4 card-shadow hover-scale cursor-pointer" onclick="openDetailModal('founding')">
+                                    <div class="text-lg font-bold mb-2">1038年</div>
+                                    <h3 class="text-xl font-bold mb-2">李元昊建国称帝</h3>
+                                    <p class="text-sm opacity-90">定国号"大夏"，建都兴庆府，西夏王朝正式成立</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 1044年 庆历和议 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-secondary rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="bg-secondary text-white rounded-lg p-4 card-shadow hover-scale cursor-pointer" onclick="openDetailModal('treaty')">
+                                    <div class="text-lg font-bold mb-2">1044年</div>
+                                    <h3 class="text-xl font-bold mb-2">庆历和议</h3>
+                                    <p class="text-sm opacity-90">与北宋签订和约，确立了西夏的独立地位</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1048年 李元昊遇刺 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-accent text-white rounded-lg p-4 card-shadow hover-scale cursor-pointer" onclick="openDetailModal('assassination')">
+                                    <div class="text-lg font-bold mb-2">1048年</div>
+                                    <h3 class="text-xl font-bold mb-2">李元昊遇刺身亡</h3>
+                                    <p class="text-sm opacity-90">开国皇帝遇刺，西夏进入动荡期</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 1139年 仁宗亲政 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-green-500 rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="bg-green-500 text-white rounded-lg p-4 card-shadow hover-scale cursor-pointer" onclick="openDetailModal('renaissance')">
+                                    <div class="text-lg font-bold mb-2">1139年</div>
+                                    <h3 class="text-xl font-bold mb-2">仁宗亲政</h3>
+                                    <p class="text-sm opacity-90">西夏进入鼎盛时期，文化繁荣，疆域辽阔</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1205年 蒙古崛起 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-orange-500 text-white rounded-lg p-4 card-shadow hover-scale cursor-pointer" onclick="openDetailModal('mongol')">
+                                    <div class="text-lg font-bold mb-2">1205年</div>
+                                    <h3 class="text-xl font-bold mb-2">蒙古开始入侵</h3>
+                                    <p class="text-sm opacity-90">成吉思汗统一蒙古，开始对西夏发动攻击</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-orange-500 rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 1227年 王朝灭亡 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-red-500 rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="bg-red-500 text-white rounded-lg p-4 card-shadow hover-scale cursor-pointer" onclick="openDetailModal('downfall')">
+                                    <div class="text-lg font-bold mb-2">1227年</div>
+                                    <h3 class="text-xl font-bold mb-2">西夏灭亡</h3>
+                                    <p class="text-sm opacity-90">末帝投降，蒙古军破中兴府，西夏王朝终结</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 王朝谱系 -->
+    <section id="dynasties" class="py-16 bg-gradient-to-br from-neutral/50 to-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">西夏王朝谱系</h2>
+                <p class="text-gray-600 text-lg">十位皇帝的传承脉络与治国理政</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 太祖李元昊 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale cursor-pointer" onclick="openEmperorDetail('yuanhao')">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary/80 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                                太祖
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-accent">李元昊</h3>
+                                <p class="text-gray-600 text-sm">1038-1048年</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-3">西夏开国皇帝，雄才大略，创制西夏文字，建立完整的政治制度。</p>
+                        <div class="flex items-center text-sm text-primary">
+                            <i class="fas fa-crown mr-2"></i>
+                            <span>在位10年</span>
+                        </div>
+                    </div>
+
+                    <!-- 毅宗李谅祚 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale cursor-pointer" onclick="openEmperorDetail('liangzuo')">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-secondary to-secondary/80 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                                毅宗
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-accent">李谅祚</h3>
+                                <p class="text-gray-600 text-sm">1048-1068年</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-3">元昊之子，年幼即位，其母没藏氏专权，后亲政治理国家。</p>
+                        <div class="flex items-center text-sm text-secondary">
+                            <i class="fas fa-crown mr-2"></i>
+                            <span>在位20年</span>
+                        </div>
+                    </div>
+
+                    <!-- 惠宗李秉常 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale cursor-pointer" onclick="openEmperorDetail('bingchang')">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-accent to-accent/80 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                                惠宗
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-accent">李秉常</h3>
+                                <p class="text-gray-600 text-sm">1068-1086年</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-3">毅宗之子，在位期间努力发展经济，加强与宋朝的文化交流。</p>
+                        <div class="flex items-center text-sm text-accent">
+                            <i class="fas fa-crown mr-2"></i>
+                            <span>在位18年</span>
+                        </div>
+                    </div>
+
+                    <!-- 崇宗李乾顺 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale cursor-pointer" onclick="openEmperorDetail('qianshun')">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-green-600 to-green-500 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                                崇宗
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-accent">李乾顺</h3>
+                                <p class="text-gray-600 text-sm">1086-1139年</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-3">在位时间最长的皇帝，政治相对稳定，文化教育有所发展。</p>
+                        <div class="flex items-center text-sm text-green-600">
+                            <i class="fas fa-crown mr-2"></i>
+                            <span>在位53年</span>
+                        </div>
+                    </div>
+
+                    <!-- 仁宗李仁孝 -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale cursor-pointer" onclick="openEmperorDetail('renxiao')">
+                        <div class="flex items-center mb-4">
+                            <div class="w-16 h-16 bg-gradient-to-br from-blue-600 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-lg mr-4">
+                                仁宗
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-accent">李仁孝</h3>
+                                <p class="text-gray-600 text-sm">1139-1193年</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-3">西夏鼎盛时期的皇帝，文治武功俱佳，开创了"仁宗盛世"。</p>
+                        <div class="flex items-center text-sm text-blue-600">
+                            <i class="fas fa-crown mr-2"></i>
+                            <span>在位54年</span>
+                        </div>
+                    </div>
+
+                    <!-- 更多皇帝信息 -->
+                    <div class="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl p-6 card-shadow hover-scale cursor-pointer" onclick="viewAllEmperors()">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-list text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-accent mb-2">查看更多</h3>
+                            <p class="text-gray-600 mb-4">还有桓宗、襄宗、神宗、献宗、末帝等5位皇帝</p>
+                            <div class="text-primary font-medium">
+                                完整王朝谱系 <i class="fas fa-arrow-right ml-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 重要历史事件 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">重要历史事件</h2>
+                <p class="text-gray-600 text-lg">影响西夏王朝命运的关键时刻</p>
+            </div>
+
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 创制西夏文字 -->
+                    <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="flex items-start">
+                            <div class="w-20 h-20 bg-primary/20 rounded-lg flex items-center justify-center mr-6 flex-shrink-0">
+                                <i class="fas fa-language text-2xl text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-accent mb-3">创制西夏文字</h3>
+                                <p class="text-gray-600 mb-4 leading-relaxed">
+                                    1036年，李元昊命大臣野利仁荣创制西夏文字，这是西夏文化史上的重大成就。西夏文字具有独特的结构特点，共有六千多个字符，为西夏的政治、文化发展奠定了重要基础。
+                                </p>
+                                <a href="writing.html" class="text-primary font-medium hover:underline flex items-center">
+                                    了解西夏文字 <i class="fas fa-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 三川口大捷 -->
+                    <div class="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="flex items-start">
+                            <div class="w-20 h-20 bg-secondary/20 rounded-lg flex items-center justify-center mr-6 flex-shrink-0">
+                                <i class="fas fa-sword text-2xl text-secondary"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-accent mb-3">三川口大捷</h3>
+                                <p class="text-gray-600 mb-4 leading-relaxed">
+                                    1041年，西夏军队在三川口大败宋军，击杀宋将刘平、石元孙等。这场胜利极大地提升了西夏的军事威望，迫使北宋不得不重新考虑对西夏的政策。
+                                </p>
+                                <button onclick="openDetailModal('sanchuankou')" class="text-secondary font-medium hover:underline flex items-center">
+                                    战役详情 <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 建立科举制 -->
+                    <div class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="flex items-start">
+                            <div class="w-20 h-20 bg-accent/20 rounded-lg flex items-center justify-center mr-6 flex-shrink-0">
+                                <i class="fas fa-graduation-cap text-2xl text-accent"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-accent mb-3">建立科举制度</h3>
+                                <p class="text-gray-600 mb-4 leading-relaxed">
+                                    1147年，仁宗李仁孝正式建立科举制度，分为唱名、童子等科目。这一制度的建立促进了西夏教育文化的发展，培养了大批文武人才。
+                                </p>
+                                <button onclick="openDetailModal('imperial')" class="text-accent font-medium hover:underline flex items-center">
+                                    制度详情 <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 佛教兴盛 -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="flex items-start">
+                            <div class="w-20 h-20 bg-green-200 rounded-lg flex items-center justify-center mr-6 flex-shrink-0">
+                                <i class="fas fa-dharmachakra text-2xl text-green-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-accent mb-3">佛教文化兴盛</h3>
+                                <p class="text-gray-600 mb-4 leading-relaxed">
+                                    西夏统治者大力推崇佛教，翻译了大量佛经，建造了众多寺庙和佛塔。佛教成为西夏的国教，深刻影响了西夏社会的方方面面。
+                                </p>
+                                <a href="art.html" class="text-green-600 font-medium hover:underline flex items-center">
+                                    佛教艺术 <i class="fas fa-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 相关链接 -->
+    <section class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">深入了解</h2>
+                <p class="text-gray-600 text-lg">探索西夏文明的其他精彩内容</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="art.html" class="bg-white rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                            <i class="fas fa-palette text-xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">西夏艺术</h3>
+                        <p class="text-gray-600 mb-4">探索西夏独特的艺术风格和精美工艺</p>
+                        <div class="flex items-center text-primary">
+                            <span class="font-medium">了解更多</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <a href="writing.html" class="bg-white rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/30 transition-colors">
+                            <i class="fas fa-language text-xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">西夏文字</h3>
+                        <p class="text-gray-600 mb-4">解密西夏文字的奥秘与创制过程</p>
+                        <div class="flex items-center text-secondary">
+                            <span class="font-medium">了解更多</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <a href="artifacts.html" class="bg-white rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-accent/30 transition-colors">
+                            <i class="fas fa-gem text-xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">文物瑰宝</h3>
+                        <p class="text-gray-600 mb-4">欣赏西夏王朝留下的珍贵文物</p>
+                        <div class="flex items-center text-accent">
+                            <span class="font-medium">了解更多</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 详情模态框 -->
+    <div id="detailModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-2xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="modalTitle" class="text-2xl font-bold text-primary"></h2>
+                    <button id="closeDetailModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="modalContent" class="prose prose-lg max-w-none">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-accent text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">夏</span>
+                        </div>
+                        <h3 class="text-xl font-bold">西夏文化网</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">致力于西夏文化的研究、保护和传承，通过数字化手段让更多人了解这一神秘而辉煌的古代文明。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速导航</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="history.html" class="text-gray-300 hover:text-white transition-colors">西夏历史</a></li>
+                        <li><a href="art.html" class="text-gray-300 hover:text-white transition-colors">西夏艺术</a></li>
+                        <li><a href="writing.html" class="text-gray-300 hover:text-white transition-colors">西夏文字</a></li>
+                        <li><a href="artifacts.html" class="text-gray-300 hover:text-white transition-colors">文物瑰宝</a></li>
+                        <li><a href="explore.html" class="text-gray-300 hover:text-white transition-colors">走进西夏</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系方式</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">宁夏银川市西夏区文化街88号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">0951-8888888</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">info@xixiaculture.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">友情链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">宁夏博物馆</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">故宫博物院</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">中国国家博物馆</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">敦煌研究院</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 西夏文化网 版权所有 | 宁ICP备2025001234号</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">隐私政策</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">使用条款</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">网站地图</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // 返回顶部按钮
+            const backToTopBtn = document.getElementById('backToTop');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        backToTopBtn.classList.remove('opacity-0', 'invisible');
+                        backToTopBtn.classList.add('opacity-100', 'visible');
+                    } else {
+                        backToTopBtn.classList.add('opacity-0', 'invisible');
+                        backToTopBtn.classList.remove('opacity-100', 'visible');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // 详情模态框
+            const detailModal = document.getElementById('detailModal');
+            const closeDetailModal = document.getElementById('closeDetailModal');
+
+            if (closeDetailModal && detailModal) {
+                closeDetailModal.addEventListener('click', () => {
+                    detailModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                });
+
+                detailModal.addEventListener('click', (e) => {
+                    if (e.target === detailModal) {
+                        detailModal.classList.add('hidden');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+        });
+
+        // 滚动到指定部分
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 打开详情模态框
+        function openDetailModal(eventType) {
+            const modal = document.getElementById('detailModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+
+            const eventDetails = {
+                founding: {
+                    title: '1038年 李元昊建国称帝',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1018/600/300" alt="李元昊称帝" class="w-full rounded-lg mb-4">
+                        </div>
+                        <p class="mb-4">1038年10月11日，李元昊在兴庆府（今银川）举行盛大的登基仪式，正式称帝建国，国号"大夏"，史称西夏。这标志着党项族经过数百年的发展，终于建立了属于自己的独立王朝。</p>
+                        <p class="mb-4">李元昊建国后，立即着手建立完整的国家制度：</p>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>设立文武百官，建立中央政府机构</li>
+                            <li>颁布法律制度，规范社会秩序</li>
+                            <li>创制西夏文字，推广本民族文化</li>
+                            <li>建立军事制度，加强国防力量</li>
+                        </ul>
+                        <p>这一历史事件不仅确立了西夏在中国历史上的重要地位，也开启了党项民族190年的辉煌历史。</p>
+                    `
+                },
+                treaty: {
+                    title: '1044年 庆历和议',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1019/600/300" alt="庆历和议" class="w-full rounded-lg mb-4">
+                        </div>
+                        <p class="mb-4">经过多年的战争，北宋与西夏都深感战争之苦。1044年，双方签署了著名的"庆历和议"，这是中国历史上的重要和平条约。</p>
+                        <h4 class="font-bold text-lg mb-2">条约主要内容：</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>宋朝册封李元昊为夏国主</li>
+                            <li>每年给西夏银5万两、绢13万匹、茶2万斤</li>
+                            <li>另外节日和生辰各给银1万两、绢1万匹、茶1万斤</li>
+                            <li>双方边境开放贸易</li>
+                        </ul>
+                        <p class="mb-4">这一条约的签署，不仅确立了西夏作为独立政权的国际地位，也为西北地区带来了长期的和平与繁荣。</p>
+                    `
+                },
+                sanchuankou: {
+                    title: '1041年 三川口大捷',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1020/600/300" alt="三川口战役" class="w-full rounded-lg mb-4">
+                        </div>
+                        <p class="mb-4">1041年正月，西夏军队在三川口（今宁夏固原）与宋军发生激战。这场战役成为西夏军事史上的重要胜利。</p>
+                        <h4 class="font-bold text-lg mb-2">战役过程：</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>西夏军队采用诱敌深入的战术</li>
+                            <li>宋将刘平、石元孙轻敌冒进</li>
+                            <li>西夏骑兵发挥机动优势，包围宋军</li>
+                            <li>激战之后，宋军全军覆没</li>
+                        </ul>
+                        <p>此战的胜利极大地提升了西夏的军事威望，也为后来的庆历和议奠定了有利的谈判基础。</p>
+                    `
+                }
+            };
+
+            const detail = eventDetails[eventType];
+            if (detail) {
+                title.textContent = detail.title;
+                content.innerHTML = detail.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // 打开皇帝详情
+        function openEmperorDetail(emperorId) {
+            const emperorDetails = {
+                yuanhao: {
+                    title: '太祖李元昊（1003-1048）',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1021/600/300" alt="李元昊画像" class="w-full rounded-lg mb-4">
+                        </div>
+                        <p class="mb-4">李元昊，西夏开国皇帝，党项族首领。原名嵬名曩霄，后改名李元昊。他是一位杰出的政治家、军事家和文化改革者。</p>
+                        <h4 class="font-bold text-lg mb-2">主要功绩：</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>1038年建立西夏王朝，称帝建国</li>
+                            <li>创制西夏文字，发展本民族文化</li>
+                            <li>建立完善的政治制度和法律体系</li>
+                            <li>多次击败宋军，确立西夏独立地位</li>
+                            <li>推行改革，废除唐宋服饰，恢复党项传统</li>
+                        </ul>
+                        <p class="mb-4">李元昊在位期间，西夏疆域达到最大，文化繁荣，军事强盛。1048年遇刺身亡，享年45岁。</p>
+                    `
+                }
+            };
+
+            const detail = emperorDetails[emperorId];
+            if (detail) {
+                document.getElementById('modalTitle').textContent = detail.title;
+                document.getElementById('modalContent').innerHTML = detail.content;
+                document.getElementById('detailModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // 查看所有皇帝
+        function viewAllEmperors() {
+            alert('完整的皇帝谱系页面正在开发中，敬请期待！');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新闻资讯 | 西夏研究最新动态与发现 - 西夏文化网</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // 深红色 - 西夏文化象征色
+                        secondary: '#D2B48C', // 棕褐色 - 西夏建筑特色
+                        accent: '#4A3C2D', // 深褐色 - 辅助色
+                        neutral: '#F5F5DC', // 米白色 - 背景色
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.02);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .nav-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            .news-pattern {
+                background-image: 
+                    radial-gradient(circle at 20% 20%, rgba(139, 0, 0, 0.03) 2px, transparent 2px),
+                    radial-gradient(circle at 80% 80%, rgba(210, 180, 140, 0.03) 2px, transparent 2px);
+                background-size: 50px 50px;
+            }
+            .news-hover {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .news-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            }
+            .category-tag {
+                transition: all 0.3s ease;
+            }
+            .category-tag:hover {
+                transform: scale(1.05);
+            }
+            .breaking-news {
+                animation: pulse 2s infinite;
+            }
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.8; }
+            }
+            .timeline-dot {
+                position: relative;
+            }
+            .timeline-dot::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 20px;
+                height: 20px;
+                background: #8B0000;
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                animation: ripple 2s infinite;
+            }
+            @keyframes ripple {
+                0% {
+                    transform: translate(-50%, -50%) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(-50%, -50%) scale(2);
+                    opacity: 0;
+                }
+            }
+            .featured-gradient {
+                background: linear-gradient(135deg, #8B0000 0%, #D2B48C 100%);
+            }
+            .sticky-filter {
+                backdrop-filter: blur(10px);
+                background: rgba(255, 255, 255, 0.95);
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral font-sans text-accent">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm nav-shadow transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- 网站标志 -->
+                <a href="index.html" class="flex items-center group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-white shadow-lg group-hover:shadow-xl transition-all duration-300">
+                        <span class="text-xl md:text-2xl font-bold">夏</span>
+                    </div>
+                    <div class="ml-3">
+                        <span class="text-xl md:text-2xl font-bold text-primary">西夏文化网</span>
+                        <p class="text-xs text-gray-500 hidden md:block">传承千年文明</p>
+                    </div>
+                </a>
+
+                <!-- 主导航 -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">首页</a>
+                    <a href="history.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏历史</a>
+                    <a href="art.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏艺术</a>
+                    <a href="writing.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏文字</a>
+                    <a href="artifacts.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">文物瑰宝</a>
+                    <a href="explore.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">走进西夏</a>
+                    <a href="news.html" class="text-primary font-medium border-b-2 border-primary">新闻资讯</a>
+                </nav>
+
+                <!-- 搜索和用户入口 -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="搜索新闻..." class="w-48 lg:w-60 py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+
+                    <button id="loginBtn" class="px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors font-medium">
+                        <i class="fas fa-user mr-1"></i> 登录
+                    </button>
+
+                    <button id="mobileMenuBtn" class="lg:hidden text-accent hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <div class="relative md:hidden">
+                    <input type="text" placeholder="搜索新闻..." class="w-full py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <a href="index.html" class="block py-2 text-accent hover:text-primary">首页</a>
+                <a href="history.html" class="block py-2 text-accent hover:text-primary">西夏历史</a>
+                <a href="art.html" class="block py-2 text-accent hover:text-primary">西夏艺术</a>
+                <a href="writing.html" class="block py-2 text-accent hover:text-primary">西夏文字</a>
+                <a href="artifacts.html" class="block py-2 text-accent hover:text-primary">文物瑰宝</a>
+                <a href="explore.html" class="block py-2 text-accent hover:text-primary">走进西夏</a>
+                <a href="news.html" class="block py-2 text-primary font-medium">新闻资讯</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="bg-gray-50 py-4">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center space-x-2 text-sm">
+                <a href="index.html" class="text-primary hover:underline">首页</a>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+                <span class="text-gray-600">新闻资讯</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- 页面标题区域 -->
+    <section class="relative featured-gradient py-16 md:py-24 overflow-hidden news-pattern">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://picsum.photos/id/1027/1600/900" alt="西夏研究新闻背景" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center text-white">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold mb-6 text-shadow">新闻资讯</h1>
+                <p class="text-[clamp(1rem,2vw,1.5rem)] mb-8 max-w-3xl mx-auto text-shadow">关注西夏学研究最新动态，见证千年文明的现代发现</p>
+                
+                <!-- 快讯统计 -->
+                <div class="flex flex-wrap justify-center items-center gap-8 mb-8">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
+                        <div class="text-3xl font-bold text-white mb-1">156</div>
+                        <div class="text-sm text-white/80">学术论文</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
+                        <div class="text-3xl font-bold text-white mb-1">23</div>
+                        <div class="text-sm text-white/80">考古发现</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
+                        <div class="text-3xl font-bold text-white mb-1">8</div>
+                        <div class="text-sm text-white/80">国际会议</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4 text-center">
+                        <div class="text-3xl font-bold text-white mb-1">42</div>
+                        <div class="text-sm text-white/80">媒体报道</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToSection('breaking')" class="px-8 py-4 bg-white text-primary rounded-lg font-medium hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-bolt mr-2"></i>最新快讯
+                    </button>
+                    <button onclick="scrollToSection('academic')" class="px-8 py-4 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+                        <i class="fas fa-graduation-cap mr-2"></i>学术动态
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类筛选器 -->
+    <section class="sticky top-16 z-40 py-4 sticky-filter border-b">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="filterNews('all')" class="category-tag px-6 py-2 rounded-full bg-primary text-white font-medium">
+                    全部新闻
+                </button>
+                <button onclick="filterNews('breaking')" class="category-tag px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium">
+                    <i class="fas fa-bolt mr-1"></i>突发新闻
+                </button>
+                <button onclick="filterNews('academic')" class="category-tag px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium">
+                    <i class="fas fa-university mr-1"></i>学术研究
+                </button>
+                <button onclick="filterNews('archaeology')" class="category-tag px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium">
+                    <i class="fas fa-tools mr-1"></i>考古发现
+                </button>
+                <button onclick="filterNews('conference')" class="category-tag px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium">
+                    <i class="fas fa-users mr-1"></i>会议活动
+                </button>
+                <button onclick="filterNews('exhibition')" class="category-tag px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium">
+                    <i class="fas fa-eye mr-1"></i>展览展示
+                </button>
+                <button onclick="filterNews('media')" class="category-tag px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium">
+                    <i class="fas fa-newspaper mr-1"></i>媒体报道
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 头条新闻 -->
+    <section id="breaking" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">头条快讯</h2>
+                    <p class="text-gray-600 text-lg">西夏学研究领域的重大突破与发现</p>
+                </div>
+
+                <!-- 重大新闻 -->
+                <div class="mb-12">
+                    <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-xl overflow-hidden card-shadow news-hover" onclick="openNewsDetail('major-discovery')">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+                            <div class="h-64 lg:h-auto">
+                                <img src="https://picsum.photos/id/1027/800/600" alt="重大考古发现" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-8">
+                                <div class="flex items-center mb-4">
+                                    <span class="breaking-news bg-red-500 text-white px-3 py-1 rounded-full text-sm mr-3">
+                                        <i class="fas fa-fire mr-1"></i>重大发现
+                                    </span>
+                                    <span class="text-gray-500 text-sm">2025年6月1日</span>
+                                </div>
+                                <h3 class="text-2xl md:text-3xl font-bold text-accent mb-4">西夏三号陵发现完整地宫结构</h3>
+                                <p class="text-gray-600 mb-6 leading-relaxed">考古团队在西夏三号陵发现了保存完整的地宫结构，出土大量珍贵文物，包括金银器皿、丝绸织物和重要的西夏文碑刻。这一发现为研究西夏丧葬文化和社会制度提供了前所未有的实物资料...</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-eye mr-2"></i>
+                                        <span>15,234 阅读</span>
+                                        <i class="fas fa-comment ml-4 mr-2"></i>
+                                        <span>89 评论</span>
+                                    </div>
+                                    <span class="text-primary font-medium">查看详情 →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 其他头条新闻 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 新闻1 -->
+                    <div class="news-item bg-white rounded-xl overflow-hidden card-shadow news-hover" data-category="breaking" onclick="openNewsDetail('digital-project')">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/1025/600/400" alt="数字化项目" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-blue-500 text-white px-2 py-1 rounded text-xs mr-2">科技创新</span>
+                                <span class="text-gray-500 text-xs">2025-05-30</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-3">西夏文数字化识别系统正式上线</h3>
+                            <p class="text-gray-600 text-sm mb-4">全球首个西夏文字数字化识别系统正式发布，将大幅提升文献研究效率和准确性。</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span><i class="fas fa-eye mr-1"></i>8,567</span>
+                                <span class="text-blue-600">阅读全文</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 新闻2 -->
+                    <div class="news-item bg-white rounded-xl overflow-hidden card-shadow news-hover" data-category="conference" onclick="openNewsDetail('international-conference')">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/1024/600/400" alt="国际会议" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-green-500 text-white px-2 py-1 rounded text-xs mr-2">学术会议</span>
+                                <span class="text-gray-500 text-xs">2025-05-28</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-3">第十届国际西夏学大会在银川举行</h3>
+                            <p class="text-gray-600 text-sm mb-4">来自15个国家的130余名专家学者齐聚银川，共同探讨西夏学最新研究成果。</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span><i class="fas fa-eye mr-1"></i>6,234</span>
+                                <span class="text-green-600">阅读全文</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 新闻3 -->
+                    <div class="news-item bg-white rounded-xl overflow-hidden card-shadow news-hover" data-category="exhibition" onclick="openNewsDetail('palace-exhibition')">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/1023/600/400" alt="故宫展览" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-purple-500 text-white px-2 py-1 rounded text-xs mr-2">文物展览</span>
+                                <span class="text-gray-500 text-xs">2025-05-25</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-3">故宫西夏文物特展开幕</h3>
+                            <p class="text-gray-600 text-sm mb-4">《千年回望·西夏文明展》在故宫博物院隆重开幕，展出珍贵文物200余件。</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span><i class="fas fa-eye mr-1"></i>12,345</span>
+                                <span class="text-purple-600">阅读全文</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学术动态 -->
+    <section id="academic" class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">学术前沿</h2>
+                    <p class="text-gray-600 text-lg">西夏学研究的最新学术成果与理论突破</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- 主要学术新闻 -->
+                    <div class="lg:col-span-2">
+                        <div class="space-y-6">
+                            <!-- 学术新闻1 -->
+                            <div class="news-item bg-white rounded-xl p-6 card-shadow news-hover" data-category="academic" onclick="openNewsDetail('new-theory')">
+                                <div class="flex flex-col md:flex-row gap-6">
+                                    <div class="md:w-1/3">
+                                        <img src="https://picsum.photos/id/1020/400/300" alt="学术研究" class="w-full h-48 md:h-32 object-cover rounded-lg">
+                                    </div>
+                                    <div class="md:w-2/3">
+                                        <div class="flex items-center mb-3">
+                                            <span class="bg-primary text-white px-2 py-1 rounded text-xs mr-2">学术论文</span>
+                                            <span class="text-gray-500 text-xs">2025-05-22</span>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-accent mb-3">西夏文字构造新理论获国际认可</h3>
+                                        <p class="text-gray-600 text-sm mb-3">宁夏大学教授李明发表的关于西夏文字构造规律的新理论，在国际学术界引起广泛关注...</p>
+                                        <div class="flex items-center justify-between text-xs text-gray-500">
+                                            <span><i class="fas fa-user mr-1"></i>李明教授</span>
+                                            <span><i class="fas fa-eye mr-1"></i>4,567 阅读</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 学术新闻2 -->
+                            <div class="news-item bg-white rounded-xl p-6 card-shadow news-hover" data-category="academic" onclick="openNewsDetail('cooperation')">
+                                <div class="flex flex-col md:flex-row gap-6">
+                                    <div class="md:w-1/3">
+                                        <img src="https://picsum.photos/id/1021/400/300" alt="国际合作" class="w-full h-48 md:h-32 object-cover rounded-lg">
+                                    </div>
+                                    <div class="md:w-2/3">
+                                        <div class="flex items-center mb-3">
+                                            <span class="bg-blue-600 text-white px-2 py-1 rounded text-xs mr-2">国际合作</span>
+                                            <span class="text-gray-500 text-xs">2025-05-20</span>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-accent mb-3">中俄联合西夏文献整理项目启动</h3>
+                                        <p class="text-gray-600 text-sm mb-3">中国社会科学院与俄罗斯科学院东方学研究所正式签署合作协议，共同整理俄藏西夏文献...</p>
+                                        <div class="flex items-center justify-between text-xs text-gray-500">
+                                            <span><i class="fas fa-globe mr-1"></i>国际合作</span>
+                                            <span><i class="fas fa-eye mr-1"></i>3,234 阅读</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 学术新闻3 -->
+                            <div class="news-item bg-white rounded-xl p-6 card-shadow news-hover" data-category="academic" onclick="openNewsDetail('ai-research')">
+                                <div class="flex flex-col md:flex-row gap-6">
+                                    <div class="md:w-1/3">
+                                        <img src="https://picsum.photos/id/1022/400/300" alt="AI研究" class="w-full h-48 md:h-32 object-cover rounded-lg">
+                                    </div>
+                                    <div class="md:w-2/3">
+                                        <div class="flex items-center mb-3">
+                                            <span class="bg-orange-500 text-white px-2 py-1 rounded text-xs mr-2">技术创新</span>
+                                            <span class="text-gray-500 text-xs">2025-05-18</span>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-accent mb-3">AI技术助力西夏文献自动识别</h3>
+                                        <p class="text-gray-600 text-sm mb-3">清华大学团队开发的人工智能系统，成功实现了西夏文字的自动识别和翻译...</p>
+                                        <div class="flex items-center justify-between text-xs text-gray-500">
+                                            <span><i class="fas fa-robot mr-1"></i>AI技术</span>
+                                            <span><i class="fas fa-eye mr-1"></i>5,678 阅读</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 侧边栏 -->
+                    <div class="space-y-6">
+                        <!-- 学者风采 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h3 class="text-lg font-bold text-accent mb-4">学者风采</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-user-graduate text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-accent text-sm">史金波 研究员</h4>
+                                        <p class="text-gray-600 text-xs">中国社会科学院</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-user-graduate text-secondary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-accent text-sm">聂鸿音 教授</h4>
+                                        <p class="text-gray-600 text-xs">中央民族大学</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-user-graduate text-accent"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-accent text-sm">杜建录 教授</h4>
+                                        <p class="text-gray-600 text-xs">宁夏大学</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 最新期刊 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h3 class="text-lg font-bold text-accent mb-4">最新期刊</h3>
+                            <div class="space-y-3">
+                                <div class="border-l-4 border-primary pl-3">
+                                    <h4 class="font-bold text-accent text-sm mb-1">《西夏研究》2025年第2期</h4>
+                                    <p class="text-gray-600 text-xs">收录12篇高质量学术论文</p>
+                                </div>
+                                <div class="border-l-4 border-secondary pl-3">
+                                    <h4 class="font-bold text-accent text-sm mb-1">《丝绸之路》专刊</h4>
+                                    <p class="text-gray-600 text-xs">西夏与丝路文化专题</p>
+                                </div>
+                                <div class="border-l-4 border-accent pl-3">
+                                    <h4 class="font-bold text-accent text-sm mb-1">《考古学报》最新刊</h4>
+                                    <p class="text-gray-600 text-xs">西夏考古新发现专栏</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 学术会议预告 -->
+                        <div class="bg-white rounded-xl p-6 card-shadow">
+                            <h3 class="text-lg font-bold text-accent mb-4">会议预告</h3>
+                            <div class="space-y-3">
+                                <div class="bg-primary/5 rounded-lg p-3">
+                                    <h4 class="font-bold text-accent text-sm mb-1">西夏学年会2025</h4>
+                                    <p class="text-gray-600 text-xs mb-1">时间：2025年8月15-17日</p>
+                                    <p class="text-gray-600 text-xs">地点：银川市</p>
+                                </div>
+                                <div class="bg-secondary/10 rounded-lg p-3">
+                                    <h4 class="font-bold text-accent text-sm mb-1">丝路文明国际论坛</h4>
+                                    <p class="text-gray-600 text-xs mb-1">时间：2025年9月20-22日</p>
+                                    <p class="text-gray-600 text-xs">地点：敦煌市</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 考古发现时间线 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">考古发现时间线</h2>
+                    <p class="text-gray-600 text-lg">记录西夏考古的重要发现历程</p>
+                </div>
+
+                <div class="relative">
+                    <!-- 时间线主轴 -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-primary h-full"></div>
+
+                    <div class="space-y-12">
+                        <!-- 2025年发现 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="news-item bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-6 card-shadow" data-category="archaeology">
+                                    <div class="text-lg font-bold text-primary mb-2">2025年6月</div>
+                                    <h4 class="font-bold text-accent mb-2">三号陵地宫发现</h4>
+                                    <p class="text-gray-600 text-sm">发现完整地宫结构，出土珍贵文物300余件</p>
+                                </div>
+                            </div>
+                            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 2024年发现 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-secondary rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="news-item bg-gradient-to-r from-secondary/10 to-secondary/5 rounded-lg p-6 card-shadow" data-category="archaeology">
+                                    <div class="text-lg font-bold text-secondary mb-2">2024年10月</div>
+                                    <h4 class="font-bold text-accent mb-2">黑水城新文献</h4>
+                                    <p class="text-gray-600 text-sm">新发现西夏文献50余件，包含珍贵医学典籍</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2023年发现 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="news-item bg-gradient-to-r from-accent/10 to-accent/5 rounded-lg p-6 card-shadow" data-category="archaeology">
+                                    <div class="text-lg font-bold text-accent mb-2">2023年8月</div>
+                                    <h4 class="font-bold text-accent mb-2">拜寺沟新石窟</h4>
+                                    <p class="text-gray-600 text-sm">发现西夏时期新石窟，壁画保存完好</p>
+                                </div>
+                            </div>
+                            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 2022年发现 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="timeline-dot absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-green-500 rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="news-item bg-gradient-to-r from-green-100 to-green-50 rounded-lg p-6 card-shadow" data-category="archaeology">
+                                    <div class="text-lg font-bold text-green-600 mb-2">2022年5月</div>
+                                    <h4 class="font-bold text-accent mb-2">陵区新陪葬墓</h4>
+                                    <p class="text-gray-600 text-sm">西夏王陵区发现大型陪葬墓群</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 媒体关注 -->
+    <section class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">媒体聚焦</h2>
+                    <p class="text-gray-600 text-lg">主流媒体对西夏文化的关注与报道</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 央视报道 -->
+                    <div class="news-item bg-white rounded-xl overflow-hidden card-shadow news-hover" data-category="media">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/1026/600/400" alt="央视报道" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-red-500 text-white px-2 py-1 rounded text-xs mr-2">电视报道</span>
+                                <span class="text-gray-500 text-xs">CCTV-4</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-3">《探索发现》西夏王陵专题</h3>
+                            <p class="text-gray-600 text-sm mb-4">央视四套《探索发现》栏目制作西夏王陵考古发现专题片，深度解读千年谜团。</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span><i class="fas fa-tv mr-1"></i>电视专题</span>
+                                <span class="text-red-600">观看视频</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 人民日报 -->
+                    <div class="news-item bg-white rounded-xl overflow-hidden card-shadow news-hover" data-category="media">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/1028/600/400" alt="人民日报" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-blue-500 text-white px-2 py-1 rounded text-xs mr-2">权威媒体</span>
+                                <span class="text-gray-500 text-xs">人民日报</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-3">西夏学研究的当代价值</h3>
+                            <p class="text-gray-600 text-sm mb-4">人民日报刊发长篇报道，深入分析西夏学研究对一带一路建设的重要意义。</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span><i class="fas fa-newspaper mr-1"></i>深度报道</span>
+                                <span class="text-blue-600">阅读原文</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 光明日报 -->
+                    <div class="news-item bg-white rounded-xl overflow-hidden card-shadow news-hover" data-category="media">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/id/1029/600/400" alt="光明日报" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <span class="bg-orange-500 text-white px-2 py-1 rounded text-xs mr-2">学术媒体</span>
+                                <span class="text-gray-500 text-xs">光明日报</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-3">数字化让西夏文化"活"起来</h3>
+                            <p class="text-gray-600 text-sm mb-4">光明日报专题报道数字技术在西夏文化传承中的创新应用。</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span><i class="fas fa-laptop mr-1"></i>科技创新</span>
+                                <span class="text-orange-600">阅读原文</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 订阅通知 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-xl p-8 text-center">
+                    <h2 class="text-2xl font-bold text-accent mb-4">订阅最新资讯</h2>
+                    <p class="text-gray-600 mb-6">第一时间获取西夏学研究的最新动态和重要发现</p>
+                    <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                        <input type="email" placeholder="请输入您的邮箱地址" class="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50">
+                        <button class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                            <i class="fas fa-bell mr-2"></i>订阅
+                        </button>
+                    </div>
+                    <p class="text-gray-500 text-sm mt-4">我们承诺保护您的隐私，仅用于发送相关学术资讯</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新闻详情模态框 -->
+    <div id="newsModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="newsModalTitle" class="text-2xl font-bold text-primary"></h2>
+                    <button id="closeNewsModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="newsModalContent" class="prose prose-lg max-w-none">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-accent text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">夏</span>
+                        </div>
+                        <h3 class="text-xl font-bold">西夏文化网</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">致力于西夏文化的研究、保护和传承，通过数字化手段让更多人了解这一神秘而辉煌的古代文明。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-primary transition-colors">
+                            <i class="fab fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-primary transition-colors">
+                            <i class="fab fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-primary transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速导航</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="history.html" class="text-gray-300 hover:text-white transition-colors">西夏历史</a></li>
+                        <li><a href="art.html" class="text-gray-300 hover:text-white transition-colors">西夏艺术</a></li>
+                        <li><a href="writing.html" class="text-gray-300 hover:text-white transition-colors">西夏文字</a></li>
+                        <li><a href="artifacts.html" class="text-gray-300 hover:text-white transition-colors">文物瑰宝</a></li>
+                        <li><a href="explore.html" class="text-gray-300 hover:text-white transition-colors">走进西夏</a></li>
+                        <li><a href="news.html" class="text-gray-300 hover:text-white transition-colors">新闻资讯</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系方式</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">宁夏银川市西夏区文化街88号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">0951-8888888</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">info@xixiaculture.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">学术资源</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">学术期刊</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">研究报告</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">会议论文</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">专家观点</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 西夏文化网 版权所有 | 宁ICP备2025001234号</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">隐私政策</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">使用条款</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">RSS订阅</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 全局变量
+        let currentFilter = 'all';
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // 返回顶部按钮
+            const backToTopBtn = document.getElementById('backToTop');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        backToTopBtn.classList.remove('opacity-0', 'invisible');
+                        backToTopBtn.classList.add('opacity-100', 'visible');
+                    } else {
+                        backToTopBtn.classList.add('opacity-0', 'invisible');
+                        backToTopBtn.classList.remove('opacity-100', 'visible');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // 新闻详情模态框
+            const newsModal = document.getElementById('newsModal');
+            const closeNewsModal = document.getElementById('closeNewsModal');
+
+            if (closeNewsModal && newsModal) {
+                closeNewsModal.addEventListener('click', () => {
+                    newsModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                });
+
+                newsModal.addEventListener('click', (e) => {
+                    if (e.target === newsModal) {
+                        newsModal.classList.add('hidden');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+        });
+
+        // 滚动到指定部分
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 新闻分类筛选
+        function filterNews(category) {
+            currentFilter = category;
+            
+            // 更新按钮样式
+            document.querySelectorAll('.category-tag').forEach(button => {
+                button.className = 'category-tag px-6 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 font-medium';
+            });
+            
+            event.target.className = 'category-tag px-6 py-2 rounded-full bg-primary text-white font-medium';
+
+            // 筛选新闻项
+            const newsItems = document.querySelectorAll('.news-item');
+            newsItems.forEach(item => {
+                const itemCategory = item.getAttribute('data-category');
+                if (category === 'all' || itemCategory === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 100);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // 打开新闻详情
+        function openNewsDetail(newsId) {
+            const modal = document.getElementById('newsModal');
+            const title = document.getElementById('newsModalTitle');
+            const content = document.getElementById('newsModalContent');
+
+            const newsDetails = {
+                'major-discovery': {
+                    title: '西夏三号陵发现完整地宫结构',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1027/800/400" alt="考古发现现场" class="w-full rounded-lg mb-4">
+                            <div class="flex items-center text-sm text-gray-500 mb-4">
+                                <i class="fas fa-calendar mr-2"></i>
+                                <span>2025年6月1日</span>
+                                <i class="fas fa-user ml-4 mr-2"></i>
+                                <span>记者 张文博</span>
+                                <i class="fas fa-map-marker-alt ml-4 mr-2"></i>
+                                <span>银川</span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-lg leading-relaxed mb-6">
+                            经过三年的精心发掘，由宁夏文物考古研究所、中国社会科学院考古研究所联合组成的考古队，在西夏三号陵发现了保存完整的地宫结构，这是西夏考古史上的重大突破。
+                        </p>
+                        
+                        <h3 class="text-xl font-bold text-accent mb-4">重大发现</h3>
+                        <p class="mb-4">
+                            此次发现的地宫位于三号陵封土堆下方约15米处，由前室、主室、侧室三部分组成，总面积约120平方米。地宫内发现了大量珍贵文物，包括：
+                        </p>
+                        <ul class="list-disc list-inside mb-6 space-y-2">
+                            <li>金银器皿30余件，工艺精湛，体现了西夏皇室的奢华生活</li>
+                            <li>丝绸织物残片50余块，图案精美，色彩依然鲜艳</li>
+                            <li>西夏文石刻碑铭3件，为研究西夏历史提供了重要史料</li>
+                            <li>陶瓷器具80余件，展现了西夏时期的制陶工艺水平</li>
+                            <li>铜器和铁器若干，包括生活用具和装饰品</li>
+                        </ul>
+                        
+                        <h3 class="text-xl font-bold text-accent mb-4">学术价值</h3>
+                        <p class="mb-4">
+                            这一发现具有重要的学术价值。中国社会科学院考古研究所研究员史金波表示："这是迄今为止发现的保存最完整的西夏帝陵地宫，为我们研究西夏的丧葬制度、宗教信仰、艺术水平提供了前所未有的实物资料。"
+                        </p>
+                        <p class="mb-6">
+                            特别是新发现的西夏文碑刻，其中记录了西夏仁宗时期的重要政治事件，填补了史书记载的空白，对研究西夏政治史具有重要意义。
+                        </p>
+                        
+                        <h3 class="text-xl font-bold text-accent mb-4">保护措施</h3>
+                        <p class="mb-6">
+                            为了更好地保护这些珍贵文物，考古队采用了最先进的发掘和保护技术。地宫发现后，立即搭建了保护大棚，并安装了恒温恒湿设备。出土文物已全部移至专业文物保护实验室进行清理和保护处理。
+                        </p>
+                        
+                        <div class="bg-gray-50 rounded-lg p-6 mt-6">
+                            <h4 class="font-bold text-accent mb-2">相关链接</h4>
+                            <ul class="space-y-1 text-sm">
+                                <li><a href="artifacts.html" class="text-primary hover:underline">查看西夏文物瑰宝</a></li>
+                                <li><a href="history.html" class="text-primary hover:underline">了解西夏王朝历史</a></li>
+                                <li><a href="explore.html" class="text-primary hover:underline">虚拟参观西夏王陵</a></li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'digital-project': {
+                    title: '西夏文数字化识别系统正式上线',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1025/800/400" alt="数字化系统" class="w-full rounded-lg mb-4">
+                        </div>
+                        <p class="text-lg leading-relaxed mb-6">
+                            由清华大学、宁夏大学联合开发的全球首个西夏文字数字化识别系统正式上线，标志着西夏学研究进入了人工智能时代。
+                        </p>
+                        <h3 class="text-xl font-bold text-accent mb-4">技术突破</h3>
+                        <p class="mb-4">
+                            该系统采用深度学习技术，能够自动识别和翻译西夏文字，识别准确率达到95%以上。系统收录了已知的全部6000多个西夏文字符，并建立了完整的字形数据库。
+                        </p>
+                        <h3 class="text-xl font-bold text-accent mb-4">应用前景</h3>
+                        <p class="mb-6">
+                            这一系统的上线将大大提高西夏文献的整理和研究效率，为全世界的西夏学研究者提供强有力的工具支持。
+                        </p>
+                    `
+                },
+                'international-conference': {
+                    title: '第十届国际西夏学大会在银川举行',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1024/800/400" alt="学术会议" class="w-full rounded-lg mb-4">
+                        </div>
+                        <p class="text-lg leading-relaxed mb-6">
+                            5月28日至30日，第十届国际西夏学大会在宁夏银川隆重举行。来自中国、俄罗斯、美国、日本、德国等15个国家的130余名专家学者齐聚一堂，共同探讨西夏学研究的最新成果。
+                        </p>
+                        <h3 class="text-xl font-bold text-accent mb-4">会议主题</h3>
+                        <p class="mb-4">
+                            本届大会以"新时代西夏学研究的传承与创新"为主题，设置了西夏历史、西夏文献、西夏艺术、西夏考古四个分会场。
+                        </p>
+                        <h3 class="text-xl font-bold text-accent mb-4">重要成果</h3>
+                        <p class="mb-6">
+                            会议期间发布了《西夏学研究白皮书2025》，并启动了"数字西夏"国际合作项目，为西夏学研究的国际合作开辟了新的途径。
+                        </p>
+                    `
+                }
+            };
+
+            const detail = newsDetails[newsId];
+            if (detail) {
+                title.textContent = detail.title;
+                content.innerHTML = detail.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+    </script>
+</body>
+</html>

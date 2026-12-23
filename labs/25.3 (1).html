@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        textarea{
+            resize: none                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ;
+        }
+    </style>
+</head>
+<body>
+    <form action="#" method="post">
+        <label>复选框：</label><br>
+        <input type="checkbox" name="checkboxGroup" id="checkbox1" value="option1">
+        <label for="checkbox1">选项1</label><br>
+        <input type="checkbox" name="checkboxGroup" id="checkbox2" value="option2">
+        <label for="checkbox2">选项2</label>
+
+        <label for="selectBox">下拉选择框</label>
+        <select name="selectBox" id="selectBox">
+            <option value="option1">选项1</option>
+            <option value="option2">选项2</option>
+            <option value="option3">选项3</option>
+        </select><br><br>
+
+        <label for="textarea">文本域：</label>
+        <textarea name="textarea" id="textarea" rows="4" cols="50"></textarea><br><br>
+
+        <label for="fileUpload">文件上传：</label>
+        <input type="file" name="fileUpload" id="fileUpload">
+
+        <input type="hidden" name="hiddeninput" id="hiddeninput" value="隐藏款">
+
+        <label for="numberInput">数字输入框：</label>
+        <input type="number" name="numberInput" id="numberInput" min="1" max="100" step="1">
+
+        <label for="dateInput">日期选择框：</label>
+        <input type="date" name="dateInput" id="dateInput"><br><br>
+
+        <label for="timeInput">时间选择框</label>
+        <input type="time" name="timeInput" id="timeInput"><br><br>
+
+        <label for="colorInput">颜色选择框：</label>
+        <input type="color" id="timeInput" name="timeInput">
+        
+        <input type="submit" value="提交">
+
+        <input type="reset" value="重置">
+    </form>
+</body>
+</html>

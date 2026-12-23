@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学成在线</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+        }
+        
+        header {
+            background: #f8f9fa;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            height: 40px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        nav a {
+            margin: 0 25px;
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #007bff;
+        }
+        
+        .search-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-bar input {
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            border-right: none;
+            width: 300px;
+            font-size: 14px;
+        }
+        
+        .search-bar button {
+            padding: 10px 20px;
+            border: 1px solid #007bff;
+            background: #007bff;
+            color: white;
+            border-left: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-left: 30px;
+        }
+        
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background: #ddd;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .left-sidebar {
+            width: 200px;
+            background: #2c5aa0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .left-sidebar ul {
+            list-style: none;
+        }
+        
+        .left-sidebar li {
+            border-bottom: 1px solid #3a6bb5;
+        }
+        
+        .left-sidebar li a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .left-sidebar li a:hover {
+            background: #3a6bb5;
+        }
+        
+        .main-content {
+            flex: 1;
+            margin-right: 20px;
+        }
+        
+        .hero-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -50px;
+            left: -50px;
+        }
+        
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: -100px;
+            right: -100px;
+        }
+        
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        .circle1 {
+            width: 80px;
+            height: 80px;
+            background: #ff6b6b;
+            top: 20px;
+            left: 100px;
+        }
+        
+        .circle2 {
+            width: 120px;
+            height: 120px;
+            background: #4ecdc4;
+            top: 50px;
+            right: 150px;
+        }
+        
+        .circle3 {
+            width: 60px;
+            height: 60px;
+            background: #45b7d1;
+            bottom: 80px;
+            left: 50px;
+        }
+        
+        .circle4 {
+            width: 100px;
+            height: 100px;
+            background: #f9ca24;
+            bottom: 20px;
+            right: 80px;
+        }
+        
+        .circle5 {
+            width: 90px;
+            height: 90px;
+            background: #6c5ce7;
+            top: 100px;
+            left: 300px;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .hero-btn:hover {
+            background: #ee5a52;
+            transform: translateY(-2px);
+        }
+        
+        .right-sidebar {
+            width: 300px;
+        }
+        
+        .course-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .course-table h3 {
+            background: #e3f2fd;
+            padding: 15px;
+            text-align: center;
+            color: #1976d2;
+            font-size: 16px;
+        }
+        
+        .course-item {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .course-item:last-of-type {
+            border-bottom: none;
+        }
+        
+        .course-item .status {
+            color: #6c757d;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        .course-item .title {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .course-item .progress {
+            color: #6c757d;
+            font-size: 12px;
+        }
+        
+        .all-courses {
+            display: block;
+            width: calc(100% - 30px);
+            padding: 12px;
+            margin: 15px;
+            background: white;
+            border: 2px solid #007bff;
+            color: #007bff;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .all-courses:hover {
+            background: #007bff;
+            color: white;
+        }
+        
+        .premium-section {
+            background: #5a9fd4;
+            color: white;
+            padding: 15px 0;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+        
+        .premium-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        
+        .premium-title {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .premium-tags {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .premium-tags span {
+            font-size: 14px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        
+        .premium-tags span:hover {
+            opacity: 0.8;
+        }
+        
+        .premium-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .courses-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .more-link {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .course-image {
+            height: 160px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .hot-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4444;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .course-image h3 {
+            font-size: 20px;
+            text-align: center;
+            z-index: 2;
+        }
+        
+        .course-info {
+            padding: 20px;
+        }
+        
+        .course-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .course-meta {
+            color: #666;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .rating {
+            color: #ff9800;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">学成在线</div>
+            <nav>
+                <a href="#">首页</a>
+                <a href="#">课程</a>
+                <a href="#">职业规划</a>
+            </nav>
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" placeholder="输入关键词">
+                    <button>搜索</button>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar"></div>
+                    <span>qq-lilei</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="left-sidebar">
+            <ul>
+                <li><a href="#">前端开发</a></li>
+                <li><a href="#">后端开发</a></li>
+                <li><a href="#">移动开发</a></li>
+                <li><a href="#">数据库</a></li>
+                <li><a href="#">云计算</a></li>
+                <li><a href="#">人工智能</a></li>
+                <li><a href="#">区块链</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="hero-banner">
+                <div class="circle circle1"></div>
+                <div class="circle circle2"></div>
+                <div class="circle circle3"></div>
+                <div class="circle circle4"></div>
+                <div class="circle circle5"></div>
+                <div class="hero-content">
+                    <h1>PHP基础视频</h1>
+                    <p>环境搭建 · 函数 · 文件 · 正则</p>
+                    <button class="hero-btn">立即学习</button>
+                </div>
+            </div>
+        </main>
+
+        <aside class="right-sidebar">
+            <div class="course-table">
+                <h3>我的课程表</h3>
+                <div class="course-item">
+                    <div class="status">继续学习</div>
+                    <div class="title">程序语言设计</div>
+                    <div class="progress">正在学习-使用对象</div>
+                </div>
+                <div class="course-item">
+                    <div class="status">继续学习</div>
+                    <div class="title">程序语言设计</div>
+                    <div class="progress">正在学习-使用对象</div>
+                </div>
+                <div class="course-item">
+                    <div class="status">继续学习</div>
+                    <div class="title">程序语言设计</div>
+                    <div class="progress">正在学习-使用对象</div>
+                </div>
+                <button class="all-courses">全部课程</button>
+            </div>
+        </aside>
+    </div>
+
+    <div class="premium-section">
+        <div class="premium-container">
+            <div class="premium-title">精品推荐</div>
+            <div class="premium-tags">
+                <span>jQuery</span>
+                <span>jQuery</span>
+                <span>jQuery</span>
+                <span>jQuery</span>
+                <span>jQuery</span>
+            </div>
+            <a href="#" class="premium-link">修改兴趣</a>
+        </div>
+    </div>
+
+    <div class="courses-section">
+        <div class="section-header">
+            <h2 class="section-title">精品推荐</h2>
+            <a href="#" class="more-link">查看全部</a>
+        </div>
+        
+        <div class="course-grid">
+            <div class="course-card">
+                <div class="course-image">
+                    <div class="hot-tag">HOT</div>
+                    <h3>ThinkPHP5.0<br>博客系统实战<br>项目课程</h3>
+                </div>
+                <div class="course-info">
+                    <div class="course-title">Think PHP 5.0 博客系统实战项目课程</div>
+                    <div class="course-meta">
+                        <span>高级 • 1125人在学习</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-image">
+                    <div class="hot-tag">HOT</div>
+                    <h3>ThinkPHP5.0<br>博客系统实战<br>项目课程</h3>
+                </div>
+                <div class="course-info">
+                    <div class="course-title">Think PHP 5.0 博客系统实战项目课程</div>
+                    <div class="course-meta">
+                        <span>高级 • 1125人在学习</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-image">
+                    <h3>ThinkPHP5.0<br>博客系统实战<br>项目课程</h3>
+                </div>
+                <div class="course-info">
+                    <div class="course-title">Think PHP 5.0 博客系统实战项目课程</div>
+                    <div class="course-meta">
+                        <span>高级 • 1125人在学习</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-image">
+                    <div class="hot-tag">HOT</div>
+                    <h3>ThinkPHP5.0<br>博客系统实战<br>项目课程</h3>
+                </div>
+                <div class="course-info">
+                    <div class="course-title">Think PHP 5.0 博客系统实战项目课程</div>
+                    <div class="course-meta">
+                        <span>高级 • 1125人在学习</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="course-card">
+                <div class="course-image">
+                    <h3>ThinkPHP5.0<br>博客系统实战<br>项目课程</h3>
+                </div>
+                <div class="course-info">
+                    <div class="course-title">Think PHP 5.0 博客系统实战项目课程</div>
+                    <div class="course-meta">
+                        <span>高级 • 1125人在学习</span>
+                        <span class="rating">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

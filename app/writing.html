@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西夏文字 | 神秘的方块文字系统 - 西夏文化网</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // 深红色 - 西夏文化象征色
+                        secondary: '#D2B48C', // 棕褐色 - 西夏建筑特色
+                        accent: '#4A3C2D', // 深褐色 - 辅助色
+                        neutral: '#F5F5DC', // 米白色 - 背景色
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                        xixia: ['SimSun', 'serif'], // 用于展示西夏文字相关内容
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.02);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .nav-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            .writing-pattern {
+                background-image: 
+                    radial-gradient(circle at 25% 25%, rgba(139, 0, 0, 0.1) 1px, transparent 1px),
+                    radial-gradient(circle at 75% 75%, rgba(210, 180, 140, 0.1) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+            .xixia-char {
+                font-size: 2rem;
+                line-height: 1;
+                display: inline-block;
+                padding: 0.5rem;
+                background: rgba(139, 0, 0, 0.1);
+                border-radius: 0.5rem;
+                margin: 0.25rem;
+                transition: all 0.3s ease;
+            }
+            .xixia-char:hover {
+                background: rgba(139, 0, 0, 0.2);
+                transform: scale(1.1);
+            }
+            .manuscript-style {
+                background: linear-gradient(45deg, #f9f7ff 25%, transparent 25%), 
+                           linear-gradient(-45deg, #f9f7ff 25%, transparent 25%), 
+                           linear-gradient(45deg, transparent 75%, #f9f7ff 75%), 
+                           linear-gradient(-45deg, transparent 75%, #f9f7ff 75%);
+                background-size: 20px 20px;
+                background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral font-sans text-accent">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm nav-shadow transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- 网站标志 -->
+                <a href="index.html" class="flex items-center group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-white shadow-lg group-hover:shadow-xl transition-all duration-300">
+                        <span class="text-xl md:text-2xl font-bold">夏</span>
+                    </div>
+                    <div class="ml-3">
+                        <span class="text-xl md:text-2xl font-bold text-primary">西夏文化网</span>
+                        <p class="text-xs text-gray-500 hidden md:block">传承千年文明</p>
+                    </div>
+                </a>
+
+                <!-- 主导航 -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">首页</a>
+                    <a href="history.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏历史</a>
+                    <a href="art.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏艺术</a>
+                    <a href="writing.html" class="text-primary font-medium border-b-2 border-primary">西夏文字</a>
+                    <a href="artifacts.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">文物瑰宝</a>
+                    <a href="explore.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">走进西夏</a>
+                    <a href="news.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">新闻资讯</a>
+                </nav>
+
+                <!-- 搜索和用户入口 -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="搜索文字..." class="w-48 lg:w-60 py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+
+                    <button id="loginBtn" class="px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors font-medium">
+                        <i class="fas fa-user mr-1"></i> 登录
+                    </button>
+
+                    <button id="mobileMenuBtn" class="lg:hidden text-accent hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <div class="relative md:hidden">
+                    <input type="text" placeholder="搜索文字..." class="w-full py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <a href="index.html" class="block py-2 text-accent hover:text-primary">首页</a>
+                <a href="history.html" class="block py-2 text-accent hover:text-primary">西夏历史</a>
+                <a href="art.html" class="block py-2 text-accent hover:text-primary">西夏艺术</a>
+                <a href="writing.html" class="block py-2 text-primary font-medium">西夏文字</a>
+                <a href="artifacts.html" class="block py-2 text-accent hover:text-primary">文物瑰宝</a>
+                <a href="explore.html" class="block py-2 text-accent hover:text-primary">走进西夏</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="bg-gray-50 py-4">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center space-x-2 text-sm">
+                <a href="index.html" class="text-primary hover:underline">首页</a>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+                <span class="text-gray-600">西夏文字</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- 页面标题区域 -->
+    <section class="relative bg-gradient-to-r from-primary to-primary/80 py-16 md:py-24 overflow-hidden writing-pattern">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://picsum.photos/id/1019/1600/900" alt="西夏文字背景" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center text-white">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold mb-6 text-shadow">西夏文字</h1>
+                <p class="text-[clamp(1rem,2vw,1.5rem)] mb-8 max-w-3xl mx-auto text-shadow">野利仁荣创制的神秘方块文字，承载着党项民族的智慧与文明</p>
+                
+                <!-- 西夏文字展示 -->
+                <div class="flex justify-center items-center space-x-4 mb-8">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                        <div class="text-4xl font-bold text-white mb-2">𗼇</div>
+                        <div class="text-sm text-white/80">大</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                        <div class="text-4xl font-bold text-white mb-2">𗽀</div>
+                        <div class="text-sm text-white/80">夏</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-lg p-4">
+                        <div class="text-4xl font-bold text-white mb-2">𗴲</div>
+                        <div class="text-sm text-white/80">国</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToSection('structure')" class="px-8 py-4 bg-white text-primary rounded-lg font-medium hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-cube mr-2"></i>文字结构
+                    </button>
+                    <button onclick="scrollToSection('documents')" class="px-8 py-4 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+                        <i class="fas fa-scroll mr-2"></i>文献典籍
+                    </button>
+                    <button onclick="scrollToSection('learning')" class="px-8 py-4 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+                        <i class="fas fa-graduation-cap mr-2"></i>学习工具
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 西夏文字概述 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">西夏文字概述</h2>
+                    <p class="text-gray-600 text-lg">独创的方块文字系统与深远的历史影响</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <div class="prose prose-lg max-w-none">
+                            <p class="text-gray-700 leading-relaxed mb-6">
+                                西夏文字是1036年由野利仁荣等人奉李元昊之命创制的表意文字系统。这套文字共有6000多个字符，结构复杂，笔画繁多，是世界文字史上的重要创举。
+                            </p>
+                            <p class="text-gray-700 leading-relaxed mb-6">
+                                西夏文字既借鉴了汉字的造字方法，又具有党项民族的独特特色。它不仅用于官方文件和法律条文，还翻译了大量佛教经典，为西夏文化的发展做出了重要贡献。
+                            </p>
+                            <div class="grid grid-cols-2 gap-4 mt-8">
+                                <div class="bg-primary/10 rounded-lg p-4 text-center">
+                                    <div class="text-2xl font-bold text-primary mb-1">6000+</div>
+                                    <div class="text-sm text-gray-600">文字总数</div>
+                                </div>
+                                <div class="bg-secondary/20 rounded-lg p-4 text-center">
+                                    <div class="text-2xl font-bold text-secondary mb-1">190年</div>
+                                    <div class="text-sm text-gray-600">使用历史</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-first lg:order-last">
+                        <div class="relative rounded-xl overflow-hidden card-shadow hover-scale">
+                            <img src="https://picsum.photos/id/1016/600/500" alt="西夏文字石刻" class="w-full h-auto">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                <p class="text-white font-medium">西夏文字石刻碑文</p>
+                                <p class="text-white/80 text-sm">展现了西夏文字的书法艺术</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 创制背景 -->
+                <div class="bg-gradient-to-br from-neutral/50 to-neutral/30 rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold text-accent mb-6 text-center">文字创制背景</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-crown text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">政治需要</h4>
+                            <p class="text-gray-600 text-sm">建立独立王朝，需要自己的文字系统来彰显政治独立性</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-users text-2xl text-secondary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">文化认同</h4>
+                            <p class="text-gray-600 text-sm">强化党项民族的文化认同感和凝聚力</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-book text-2xl text-accent"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">文献传播</h4>
+                            <p class="text-gray-600 text-sm">翻译佛教经典和记录本民族的历史文化</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文字结构与特点 -->
+    <section id="structure" class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">文字结构与特点</h2>
+                    <p class="text-gray-600 text-lg">复杂精巧的造字法则与独特的文字体系</p>
+                </div>
+
+                <!-- 造字方法 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                    <div class="bg-white rounded-xl p-8 card-shadow">
+                        <h3 class="text-2xl font-bold text-accent mb-6">造字方法</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-eye text-xl text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-accent mb-2">象形</h4>
+                                    <p class="text-gray-600 text-sm">模拟物体形状创造文字，如"日"、"月"等自然现象</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-hand-point-up text-xl text-secondary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-accent mb-2">指事</h4>
+                                    <p class="text-gray-600 text-sm">表示抽象概念，如"上"、"下"等方位概念</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-puzzle-piece text-xl text-accent"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-accent mb-2">会意</h4>
+                                    <p class="text-gray-600 text-sm">组合多个字符表达新的含义</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-green-200 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-volume-up text-xl text-green-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-accent mb-2">形声</h4>
+                                    <p class="text-gray-600 text-sm">结合表意部分和表音部分</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-8 card-shadow">
+                        <h3 class="text-2xl font-bold text-accent mb-6">文字特点</h3>
+                        <div class="space-y-6">
+                            <div class="border-l-4 border-primary pl-4">
+                                <h4 class="font-bold text-accent mb-2">笔画繁多</h4>
+                                <p class="text-gray-600 text-sm">平均每字12-13画，最多的字达30多画</p>
+                            </div>
+                            <div class="border-l-4 border-secondary pl-4">
+                                <h4 class="font-bold text-accent mb-2">结构复杂</h4>
+                                <p class="text-gray-600 text-sm">多为复合结构，层次分明，组合巧妙</p>
+                            </div>
+                            <div class="border-l-4 border-accent pl-4">
+                                <h4 class="font-bold text-accent mb-2">方块字形</h4>
+                                <p class="text-gray-600 text-sm">与汉字相似的方块形状，便于书写和排版</p>
+                            </div>
+                            <div class="border-l-4 border-green-500 pl-4">
+                                <h4 class="font-bold text-accent mb-2">独特美感</h4>
+                                <p class="text-gray-600 text-sm">具有很强的装饰性和艺术价值</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 字体演变 -->
+                <div class="bg-white rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold text-accent mb-8 text-center">西夏文字体演变</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="bg-primary/5 rounded-lg p-6 mb-4">
+                                <div class="text-3xl font-bold text-primary mb-2">𗼇</div>
+                                <h4 class="font-bold text-accent mb-1">篆书体</h4>
+                                <p class="text-gray-600 text-xs">早期官方文书使用</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-secondary/10 rounded-lg p-6 mb-4">
+                                <div class="text-3xl font-bold text-secondary mb-2">𗼇</div>
+                                <h4 class="font-bold text-accent mb-1">楷书体</h4>
+                                <p class="text-gray-600 text-xs">日常书写的规范字体</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-accent/10 rounded-lg p-6 mb-4">
+                                <div class="text-3xl font-bold text-accent mb-2">𗼇</div>
+                                <h4 class="font-bold text-accent mb-1">行书体</h4>
+                                <p class="text-gray-600 text-xs">介于楷书和草书之间</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <div class="bg-green-100 rounded-lg p-6 mb-4">
+                                <div class="text-3xl font-bold text-green-600 mb-2">𗼇</div>
+                                <h4 class="font-bold text-accent mb-1">草书体</h4>
+                                <p class="text-gray-600 text-xs">快速书写的简化字体</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 重要文献典籍 -->
+    <section id="documents" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">重要文献典籍</h2>
+                    <p class="text-gray-600 text-lg">承载西夏文明的珍贵文献遗产</p>
+                </div>
+
+                <!-- 主要文献 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <!-- 番汉合时掌中珠 -->
+                    <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl overflow-hidden card-shadow hover-scale">
+                        <div class="h-48 bg-gray-100 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl text-primary mb-2">📚</div>
+                                <p class="text-sm text-gray-600">古籍插图</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-accent mb-3">番汉合时掌中珠</h3>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">西夏学者骨勒茂才编著的西夏文-汉文对照词典，是研究西夏语言和文字的重要工具书。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-primary bg-primary/10 px-2 py-1 rounded">词典工具书</span>
+                                <button onclick="openDocumentDetail('fanhan')" class="text-primary hover:underline text-sm">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 天盛改旧新定律令 -->
+                    <div class="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-xl overflow-hidden card-shadow hover-scale">
+                        <div class="h-48 bg-gray-100 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl text-secondary mb-2">⚖️</div>
+                                <p class="text-sm text-gray-600">法典文献</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-accent mb-3">天盛改旧新定律令</h3>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">西夏王朝的重要法典，反映了西夏的政治、经济、文化和社会生活等方面的情况。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-secondary bg-secondary/20 px-2 py-1 rounded">法律文献</span>
+                                <button onclick="openDocumentDetail('tiansheng')" class="text-secondary hover:underline text-sm">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 西夏文大藏经 -->
+                    <div class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-xl overflow-hidden card-shadow hover-scale">
+                        <div class="h-48 bg-gray-100 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl text-accent mb-2">📿</div>
+                                <p class="text-sm text-gray-600">佛教经典</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-accent mb-3">西夏文大藏经</h3>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">西夏王朝翻译的佛教经典总集，是研究西夏佛教和文化的重要资料。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-accent bg-accent/20 px-2 py-1 rounded">佛教典籍</span>
+                                <button onclick="openDocumentDetail('dazangjing')" class="text-accent hover:underline text-sm">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 文海 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl overflow-hidden card-shadow hover-scale">
+                        <div class="h-48 bg-gray-100 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl text-blue-600 mb-2">🌊</div>
+                                <p class="text-sm text-gray-600">字典类型</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-accent mb-3">文海</h3>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">西夏文字典，按部首排列，收录西夏文字数千个，是学习西夏文字的重要工具。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded">字典工具</span>
+                                <button onclick="openDocumentDetail('wenhai')" class="text-blue-600 hover:underline text-sm">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 金光明最胜王经 -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl overflow-hidden card-shadow hover-scale">
+                        <div class="h-48 bg-gray-100 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl text-purple-600 mb-2">✨</div>
+                                <p class="text-sm text-gray-600">佛经译本</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-accent mb-3">金光明最胜王经</h3>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">重要的佛教经典西夏文译本，展现了西夏翻译佛经的高超水平。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-purple-600 bg-purple-100 px-2 py-1 rounded">翻译文献</span>
+                                <button onclick="openDocumentDetail('jinguangming')" class="text-purple-600 hover:underline text-sm">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 碑刻文献 -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl overflow-hidden card-shadow hover-scale">
+                        <div class="h-48 bg-gray-100 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-4xl text-green-600 mb-2">🗿</div>
+                                <p class="text-sm text-gray-600">碑刻铭文</p>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-accent mb-3">西夏碑刻文献</h3>
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">各类石碑上的西夏文铭文，记录了重要的历史事件和人物。</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-green-600 bg-green-100 px-2 py-1 rounded">碑刻文献</span>
+                                <button onclick="openDocumentDetail('beike')" class="text-green-600 hover:underline text-sm">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文献价值 -->
+                <div class="bg-gradient-to-br from-neutral/50 to-neutral/30 rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold text-accent mb-8 text-center">文献史料价值</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-language text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">语言研究</h4>
+                            <p class="text-gray-600 text-sm">为党项语和西夏文字的研究提供珍贵资料</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-scroll text-2xl text-secondary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">历史考证</h4>
+                            <p class="text-gray-600 text-sm">记录了西夏王朝的政治、经济、文化状况</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-praying-hands text-2xl text-accent"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">宗教文化</h4>
+                            <p class="text-gray-600 text-sm">展现了西夏佛教文化的发展和特色</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-exchange-alt text-2xl text-green-600"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">文化交流</h4>
+                            <p class="text-gray-600 text-sm">反映了西夏与周边民族的文化交流</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 破译历程 -->
+    <section class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">文字破译历程</h2>
+                    <p class="text-gray-600 text-lg">从神秘符号到可读文字的学术探索之路</p>
+                </div>
+
+                <!-- 时间线 -->
+                <div class="relative max-w-4xl mx-auto">
+                    <!-- 主轴线 -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-primary h-full"></div>
+
+                    <div class="space-y-12">
+                        <!-- 1804年 首次发现 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-white rounded-lg p-6 card-shadow hover-scale">
+                                    <div class="text-lg font-bold text-primary mb-2">1804年</div>
+                                    <h4 class="font-bold text-accent mb-2">首次发现</h4>
+                                    <p class="text-gray-600 text-sm">俄国探险队在黑水城首次发现西夏文献</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 1909年 大规模发现 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-secondary rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="bg-white rounded-lg p-6 card-shadow hover-scale">
+                                    <div class="text-lg font-bold text-secondary mb-2">1909年</div>
+                                    <h4 class="font-bold text-accent mb-2">科兹洛夫探险</h4>
+                                    <p class="text-gray-600 text-sm">俄国探险家科兹洛夫在黑水城发现大量西夏文献</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1932年 破译开始 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-white rounded-lg p-6 card-shadow hover-scale">
+                                    <div class="text-lg font-bold text-accent mb-2">1932年</div>
+                                    <h4 class="font-bold text-accent mb-2">破译开始</h4>
+                                    <p class="text-gray-600 text-sm">苏联学者开始系统性的西夏文字破译工作</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-accent rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+
+                        <!-- 1960年代 中国学者参与 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8"></div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-green-500 rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8">
+                                <div class="bg-white rounded-lg p-6 card-shadow hover-scale">
+                                    <div class="text-lg font-bold text-green-600 mb-2">1960年代</div>
+                                    <h4 class="font-bold text-accent mb-2">中国学者参与</h4>
+                                    <p class="text-gray-600 text-sm">中国学者开始系统研究西夏文字，取得重要进展</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 21世纪 数字化研究 -->
+                        <div class="relative flex items-center">
+                            <div class="w-1/2 pr-8 text-right">
+                                <div class="bg-white rounded-lg p-6 card-shadow hover-scale">
+                                    <div class="text-lg font-bold text-blue-600 mb-2">21世纪</div>
+                                    <h4 class="font-bold text-accent mb-2">数字化研究</h4>
+                                    <p class="text-gray-600 text-sm">利用计算机技术，西夏文字研究进入数字化时代</p>
+                                </div>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 bg-blue-500 rounded-full border-4 border-white"></div>
+                            <div class="w-1/2 pl-8"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 重要学者 -->
+                <div class="mt-16 bg-white rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold text-accent mb-8 text-center">破译先驱</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-graduate text-2xl text-primary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-1">罗福常</h4>
+                            <p class="text-gray-600 text-xs mb-2">中国西夏学奠基人</p>
+                            <p class="text-gray-500 text-xs">编制西夏文字典，奠定基础</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-graduate text-2xl text-secondary"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-1">李范文</h4>
+                            <p class="text-gray-600 text-xs mb-2">现代西夏学泰斗</p>
+                            <p class="text-gray-500 text-xs">系统整理西夏文献</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-graduate text-2xl text-accent"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-1">聂鸿音</h4>
+                            <p class="text-gray-600 text-xs mb-2">语言学专家</p>
+                            <p class="text-gray-500 text-xs">西夏语音研究专家</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-graduate text-2xl text-green-600"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-1">史金波</h4>
+                            <p class="text-gray-600 text-xs mb-2">西夏史专家</p>
+                            <p class="text-gray-500 text-xs">西夏文献整理专家</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习工具 -->
+    <section id="learning" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">学习工具</h2>
+                    <p class="text-gray-600 text-lg">现代化的西夏文字学习平台和工具</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <!-- 在线字典 -->
+                    <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-primary/20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-book text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-4 text-center">在线字典</h3>
+                        <p class="text-gray-600 text-sm text-center mb-6">提供西夏文字查询、释义和发音指导</p>
+                        <div class="text-center">
+                            <button onclick="openLearningTool('dictionary')" class="px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                                使用字典
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 文字识别 -->
+                    <div class="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-secondary/20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-camera text-2xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-4 text-center">智能识别</h3>
+                        <p class="text-gray-600 text-sm text-center mb-6">上传图片自动识别西夏文字并提供释义</p>
+                        <div class="text-center">
+                            <button onclick="openLearningTool('recognition')" class="px-6 py-3 bg-secondary text-white rounded-lg font-medium hover:bg-secondary/90 transition-colors">
+                                开始识别
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 练习题库 -->
+                    <div class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-accent/20 rounded-lg flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-puzzle-piece text-2xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-4 text-center">练习题库</h3>
+                        <p class="text-gray-600 text-sm text-center mb-6">丰富的练习题目，巩固学习成果</p>
+                        <div class="text-center">
+                            <button onclick="openLearningTool('practice')" class="px-6 py-3 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition-colors">
+                                开始练习
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 发音指导 -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-blue-200 rounded-lg flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-volume-up text-2xl text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-4 text-center">发音指导</h3>
+                        <p class="text-gray-600 text-sm text-center mb-6">学习西夏文字的正确发音和语调</p>
+                        <div class="text-center">
+                            <button onclick="openLearningTool('pronunciation')" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                学习发音
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 临摹练习 -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-green-200 rounded-lg flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-edit text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-4 text-center">临摹练习</h3>
+                        <p class="text-gray-600 text-sm text-center mb-6">在线临摹西夏文字，掌握书写技巧</p>
+                        <div class="text-center">
+                            <button onclick="openLearningTool('writing')" class="px-6 py-3 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors">
+                                开始临摹
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 文献阅读 -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 card-shadow hover-scale">
+                        <div class="w-16 h-16 bg-purple-200 rounded-lg flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-scroll text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-4 text-center">文献阅读</h3>
+                        <p class="text-gray-600 text-sm text-center mb-6">阅读西夏文献，提高理解能力</p>
+                        <div class="text-center">
+                            <button onclick="openLearningTool('reading')" class="px-6 py-3 bg-purple-600 text-white rounded-lg font-medium hover:bg-purple-700 transition-colors">
+                                开始阅读
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 学习路径推荐 -->
+                <div class="bg-gradient-to-br from-neutral/50 to-neutral/30 rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold text-accent mb-8 text-center">学习路径推荐</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">1</div>
+                            <h4 class="font-bold text-accent mb-2">基础认知</h4>
+                            <p class="text-gray-600 text-sm">了解西夏文字的历史背景和基本特征</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-secondary text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">2</div>
+                            <h4 class="font-bold text-accent mb-2">字形学习</h4>
+                            <p class="text-gray-600 text-sm">学习常用字的字形结构和书写方法</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">3</div>
+                            <h4 class="font-bold text-accent mb-2">语音练习</h4>
+                            <p class="text-gray-600 text-sm">掌握西夏文字的发音规律和语调特点</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">4</div>
+                            <h4 class="font-bold text-accent mb-2">文献阅读</h4>
+                            <p class="text-gray-600 text-sm">阅读简单的西夏文献，提高理解能力</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 现代研究成果 -->
+    <section class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">现代研究成果</h2>
+                <p class="text-gray-600 text-lg mb-12">当代西夏文字研究的重要突破与未来展望</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white rounded-xl p-8 card-shadow hover-scale">
+                        <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-database text-3xl text-primary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-accent mb-4">数据库建设</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            建立了完善的西夏文字数据库，收录了已知的全部西夏文字，为研究者提供了便利的查询工具。目前已录入超过6000个字符的详细信息。
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-xl p-8 card-shadow hover-scale">
+                        <div class="w-20 h-20 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-robot text-3xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-accent mb-4">AI识别技术</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            利用人工智能技术开发了西夏文字自动识别系统，能够快速准确地识别文献中的西夏文字，大大提高了研究效率。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 未来展望 -->
+                <div class="bg-white rounded-xl p-8 card-shadow">
+                    <h3 class="text-2xl font-bold text-accent mb-6">未来展望</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-globe text-2xl text-blue-600"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">国际合作</h4>
+                            <p class="text-gray-600 text-sm">加强国际学术交流，推动西夏学研究的全球化发展</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-mobile-alt text-2xl text-green-600"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">移动应用</h4>
+                            <p class="text-gray-600 text-sm">开发移动端学习应用，让更多人能够接触和学习西夏文字</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-vr-cardboard text-2xl text-purple-600"></i>
+                            </div>
+                            <h4 class="font-bold text-accent mb-2">虚拟现实</h4>
+                            <p class="text-gray-600 text-sm">利用VR技术创造沉浸式学习环境，增强学习体验</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 相关链接 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">探索更多</h2>
+                <p class="text-gray-600 text-lg">继续您的西夏文化探索之旅</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="artifacts.html" class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors">
+                            <i class="fas fa-gem text-xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">文物瑰宝</h3>
+                        <p class="text-gray-600 mb-4">欣赏承载西夏文字的珍贵文物</p>
+                        <div class="flex items-center text-primary">
+                            <span class="font-medium">查看文物</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <a href="history.html" class="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/30 transition-colors">
+                            <i class="fas fa-scroll text-xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">西夏历史</h3>
+                        <p class="text-gray-600 mb-4">了解西夏文字创制的历史背景</p>
+                        <div class="flex items-center text-secondary">
+                            <span class="font-medium">探索历史</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <a href="art.html" class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-accent/30 transition-colors">
+                            <i class="fas fa-palette text-xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">西夏艺术</h3>
+                        <p class="text-gray-600 mb-4">欣赏西夏文字的书法艺术之美</p>
+                        <div class="flex items-center text-accent">
+                            <span class="font-medium">艺术鉴赏</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文献详情模态框 -->
+    <div id="documentModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="documentModalTitle" class="text-2xl font-bold text-primary"></h2>
+                    <button id="closeDocumentModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="documentModalContent" class="prose prose-lg max-w-none">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-accent text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">夏</span>
+                        </div>
+                        <h3 class="text-xl font-bold">西夏文化网</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">致力于西夏文化的研究、保护和传承，通过数字化手段让更多人了解这一神秘而辉煌的古代文明。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速导航</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="history.html" class="text-gray-300 hover:text-white transition-colors">西夏历史</a></li>
+                        <li><a href="art.html" class="text-gray-300 hover:text-white transition-colors">西夏艺术</a></li>
+                        <li><a href="writing.html" class="text-gray-300 hover:text-white transition-colors">西夏文字</a></li>
+                        <li><a href="artifacts.html" class="text-gray-300 hover:text-white transition-colors">文物瑰宝</a></li>
+                        <li><a href="explore.html" class="text-gray-300 hover:text-white transition-colors">走进西夏</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系方式</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">宁夏银川市西夏区文化街88号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">0951-8888888</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">info@xixiaculture.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">友情链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">宁夏博物馆</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">故宫博物院</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">中国国家博物馆</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">敦煌研究院</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 西夏文化网 版权所有 | 宁ICP备2025001234号</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">隐私政策</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">使用条款</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">网站地图</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // 返回顶部按钮
+            const backToTopBtn = document.getElementById('backToTop');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        backToTopBtn.classList.remove('opacity-0', 'invisible');
+                        backToTopBtn.classList.add('opacity-100', 'visible');
+                    } else {
+                        backToTopBtn.classList.add('opacity-0', 'invisible');
+                        backToTopBtn.classList.remove('opacity-100', 'visible');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // 文献详情模态框
+            const documentModal = document.getElementById('documentModal');
+            const closeDocumentModal = document.getElementById('closeDocumentModal');
+
+            if (closeDocumentModal && documentModal) {
+                closeDocumentModal.addEventListener('click', () => {
+                    documentModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                });
+
+                documentModal.addEventListener('click', (e) => {
+                    if (e.target === documentModal) {
+                        documentModal.classList.add('hidden');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+        });
+
+        // 滚动到指定部分
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 打开文献详情模态框
+        function openDocumentDetail(docType) {
+            const modal = document.getElementById('documentModal');
+            const title = document.getElementById('documentModalTitle');
+            const content = document.getElementById('documentModalContent');
+
+            const documentDetails = {
+                fanhan: {
+                    title: '番汉合时掌中珠',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1024/600/300" alt="番汉合时掌中珠" class="w-full rounded-lg mb-4">
+                        </div>
+                        <p class="mb-4">《番汉合时掌中珠》是西夏学者骨勒茂才编著的一部重要的西夏文-汉文对照词典，成书于西夏仁宗时期。</p>
+                        <h4 class="font-bold text-lg mb-2">主要内容：</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>收录西夏文字约3000个，并提供汉文对照</li>
+                            <li>按照西夏文字的字形结构分类排列</li>
+                            <li>提供了西夏文字的释义和用法说明</li>
+                            <li>是研究西夏语言文字的重要工具书</li>
+                        </ul>
+                        <h4 class="font-bold text-lg mb-2">学术价值：</h4>
+                        <p class="mb-4">这部词典为现代学者破译西夏文字提供了重要的参考资料，是理解西夏语言文字系统的关键文献之一。通过它，我们可以了解西夏文字与汉字之间的对应关系，以及西夏语言的特点。</p>
+                    `
+                },
+                tiansheng: {
+                    title: '天盛改旧新定律令',
+                    content: `
+                        <div class="mb-6">
+                            <img src="https://picsum.photos/id/1025/600/300" alt="天盛改旧新定律令" class="w-full rounded-lg mb-4">
+                        </div>
+                        <p class="mb-4">《天盛改旧新定律令》是西夏仁宗时期颁布的一部重要法典，全书共20卷，是研究西夏法制史的珍贵资料。</p>
+                        <h4 class="font-bold text-lg mb-2">法典内容：</h4>
+                        <ul class="list-disc list-inside mb-4 space-y-2">
+                            <li>刑法条文：涵盖各种犯罪行为的处罚标准</li>
+                            <li>民事法规：关于财产、婚姻、继承等方面的规定</li>
+                            <li>行政法令：政府机构设置和官员职责</li>
+                            <li>军事法规：军队组织和军事纪律</li>
+                        </ul>
+                        <h4 class="font-bold text-lg mb-2">历史意义：</h4>
+                        <p>这部法典反映了西夏社会的政治制度、经济结构、文化特色和法律观念，是了解西夏王朝治理体系的重要窗口。</p>
+                    `
+                }
+            };
+
+            const detail = documentDetails[docType];
+            if (detail) {
+                title.textContent = detail.title;
+                content.innerHTML = detail.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // 打开学习工具
+        function openLearningTool(toolType) {
+            const tools = {
+                dictionary: '在线字典功能正在开发中，敬请期待！',
+                recognition: '智能识别功能正在开发中，敬请期待！',
+                practice: '练习题库功能正在开发中，敬请期待！',
+                pronunciation: '发音指导功能正在开发中，敬请期待！',
+                writing: '临摹练习功能正在开发中，敬请期待！',
+                reading: '文献阅读功能正在开发中，敬请期待！'
+            };
+
+            const message = tools[toolType] || '功能正在开发中，敬请期待！';
+            alert(message);
+        }
+    </script>
+</body>
+</html>

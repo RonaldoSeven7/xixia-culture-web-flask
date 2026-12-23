@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>走进西夏 | 沉浸式体验千年文明 - 西夏文化网</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // 深红色 - 西夏文化象征色
+                        secondary: '#D2B48C', // 棕褐色 - 西夏建筑特色
+                        accent: '#4A3C2D', // 深褐色 - 辅助色
+                        neutral: '#F5F5DC', // 米白色 - 背景色
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.02);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .nav-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            .explore-pattern {
+                background-image: 
+                    radial-gradient(circle at 30% 30%, rgba(139, 0, 0, 0.05) 2px, transparent 2px),
+                    radial-gradient(circle at 70% 70%, rgba(210, 180, 140, 0.05) 2px, transparent 2px);
+                background-size: 40px 40px;
+            }
+            .interactive-hover {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            .interactive-hover:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            }
+            .experience-card {
+                background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.2);
+            }
+            .progress-bar {
+                transition: width 0.5s ease;
+            }
+            .floating-animation {
+                animation: float 3s ease-in-out infinite;
+            }
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+            .pulse-glow {
+                animation: pulse-glow 2s infinite;
+            }
+            @keyframes pulse-glow {
+                0%, 100% { box-shadow: 0 0 20px rgba(139, 0, 0, 0.5); }
+                50% { box-shadow: 0 0 40px rgba(139, 0, 0, 0.8), 0 0 60px rgba(139, 0, 0, 0.3); }
+            }
+            .timeline-3d {
+                perspective: 1000px;
+            }
+            .timeline-item {
+                transform-style: preserve-3d;
+                transition: transform 0.3s ease;
+            }
+            .timeline-item:hover {
+                transform: rotateY(5deg) rotateX(5deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral font-sans text-accent">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm nav-shadow transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- 网站标志 -->
+                <a href="index.html" class="flex items-center group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-white shadow-lg group-hover:shadow-xl transition-all duration-300">
+                        <span class="text-xl md:text-2xl font-bold">夏</span>
+                    </div>
+                    <div class="ml-3">
+                        <span class="text-xl md:text-2xl font-bold text-primary">西夏文化网</span>
+                        <p class="text-xs text-gray-500 hidden md:block">传承千年文明</p>
+                    </div>
+                </a>
+
+                <!-- 主导航 -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">首页</a>
+                    <a href="history.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏历史</a>
+                    <a href="art.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏艺术</a>
+                    <a href="writing.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏文字</a>
+                    <a href="artifacts.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">文物瑰宝</a>
+                    <a href="explore.html" class="text-primary font-medium border-b-2 border-primary">走进西夏</a>
+                    <a href="news.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">新闻资讯</a>
+                </nav>
+
+                <!-- 搜索和用户入口 -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="搜索体验..." class="w-48 lg:w-60 py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+
+                    <button id="loginBtn" class="px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors font-medium">
+                        <i class="fas fa-user mr-1"></i> 登录
+                    </button>
+
+                    <button id="mobileMenuBtn" class="lg:hidden text-accent hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <div class="relative md:hidden">
+                    <input type="text" placeholder="搜索体验..." class="w-full py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <a href="index.html" class="block py-2 text-accent hover:text-primary">首页</a>
+                <a href="history.html" class="block py-2 text-accent hover:text-primary">西夏历史</a>
+                <a href="art.html" class="block py-2 text-accent hover:text-primary">西夏艺术</a>
+                <a href="writing.html" class="block py-2 text-accent hover:text-primary">西夏文字</a>
+                <a href="artifacts.html" class="block py-2 text-accent hover:text-primary">文物瑰宝</a>
+                <a href="explore.html" class="block py-2 text-primary font-medium">走进西夏</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 面包屑导航 -->
+    <section class="bg-gray-50 py-4">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center space-x-2 text-sm">
+                <a href="index.html" class="text-primary hover:underline">首页</a>
+                <i class="fas fa-chevron-right text-gray-400"></i>
+                <span class="text-gray-600">走进西夏</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- 页面标题区域 -->
+    <section class="relative bg-gradient-to-r from-primary to-primary/80 py-16 md:py-24 overflow-hidden explore-pattern">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://picsum.photos/id/1015/1600/900" alt="虚拟西夏体验背景" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center text-white">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold mb-6 text-shadow">走进西夏</h1>
+                <p class="text-[clamp(1rem,2vw,1.5rem)] mb-8 max-w-3xl mx-auto text-shadow">通过现代科技手段，穿越千年时空，身临其境体验神秘的西夏王朝</p>
+                
+                <!-- 体验统计 -->
+                <div class="flex flex-wrap justify-center items-center gap-8 mb-8">
+                    <div class="experience-card rounded-lg p-4 text-center">
+                        <div class="text-3xl font-bold text-white mb-1">5大</div>
+                        <div class="text-sm text-white/80">虚拟场景</div>
+                    </div>
+                    <div class="experience-card rounded-lg p-4 text-center">
+                        <div class="text-3xl font-bold text-white mb-1">360°</div>
+                        <div class="text-sm text-white/80">全景体验</div>
+                    </div>
+                    <div class="experience-card rounded-lg p-4 text-center">
+                        <div class="text-3xl font-bold text-white mb-1">100+</div>
+                        <div class="text-sm text-white/80">互动元素</div>
+                    </div>
+                    <div class="experience-card rounded-lg p-4 text-center">
+                        <div class="text-3xl font-bold text-white mb-1">3D</div>
+                        <div class="text-sm text-white/80">沉浸体验</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="startVirtualTour()" class="px-8 py-4 bg-white text-primary rounded-lg font-medium hover:bg-gray-100 transition-colors pulse-glow">
+                        <i class="fas fa-vr-cardboard mr-2"></i>开始虚拟游览
+                    </button>
+                    <button onclick="scrollToSection('experiences')" class="px-8 py-4 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+                        <i class="fas fa-map mr-2"></i>探索体验
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用户进度面板 -->
+    <section class="py-8 bg-white border-b">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gradient-to-r from-primary/5 to-secondary/5 rounded-xl p-6">
+                    <div class="flex flex-col md:flex-row items-center justify-between">
+                        <div class="mb-4 md:mb-0">
+                            <h3 class="text-xl font-bold text-accent mb-2">您的探索进度</h3>
+                            <p class="text-gray-600">继续您的西夏文化发现之旅</p>
+                        </div>
+                        <div class="flex items-center space-x-6">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-2">
+                                    <span class="text-lg font-bold text-primary" id="visitedCount">0</span>
+                                </div>
+                                <p class="text-xs text-gray-600">已体验</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mb-2">
+                                    <span class="text-lg font-bold text-secondary" id="achievementCount">0</span>
+                                </div>
+                                <p class="text-xs text-gray-600">已获得徽章</p>
+                            </div>
+                            <div class="w-32">
+                                <div class="bg-gray-200 rounded-full h-2 mb-2">
+                                    <div id="progressBar" class="bg-primary h-2 rounded-full progress-bar" style="width: 0%"></div>
+                                </div>
+                                <p class="text-xs text-gray-600 text-center">总体进度</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要体验区域 -->
+    <section id="experiences" class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">沉浸式体验</h2>
+                <p class="text-gray-600 text-lg">选择您感兴趣的体验方式，开启西夏文化探索之旅</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 虚拟王陵探索 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow interactive-hover" onclick="startExperience('tomb-exploration')">
+                    <div class="relative h-64">
+                        <img src="https://picsum.photos/id/1032/600/400" alt="虚拟王陵探索" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-primary text-white px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-vr-cardboard mr-1"></i>VR体验
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold mb-1">虚拟王陵探索</h3>
+                            <p class="text-sm opacity-90">360°全景游览西夏王陵</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-primary"></i>
+                                <span class="text-sm text-gray-600">约20分钟</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-star text-yellow-500"></i>
+                                <span class="text-sm text-gray-600">4.9分</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">通过VR技术重现西夏王陵的壮观景象，探索神秘的地下宫殿和珍贵文物。</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded">推荐体验</span>
+                            <i class="fas fa-arrow-right text-primary"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D文物展示 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow interactive-hover" onclick="startExperience('3d-artifacts')">
+                    <div class="relative h-64">
+                        <img src="https://picsum.photos/id/1030/600/400" alt="3D文物展示" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-cube mr-1"></i>3D互动
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold mb-1">3D文物展示</h3>
+                            <p class="text-sm opacity-90">近距离观察珍贵文物</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-secondary"></i>
+                                <span class="text-sm text-gray-600">约15分钟</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-users text-blue-500"></i>
+                                <span class="text-sm text-gray-600">热门</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">360度旋转查看西夏文物，放大查看细节，了解每件文物背后的历史故事。</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded">互动体验</span>
+                            <i class="fas fa-arrow-right text-secondary"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 时光穿越体验 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow interactive-hover" onclick="startExperience('time-travel')">
+                    <div class="relative h-64">
+                        <img src="https://picsum.photos/id/1018/600/400" alt="时光穿越体验" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-accent text-white px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-history mr-1"></i>时光旅行
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold mb-1">时光穿越体验</h3>
+                            <p class="text-sm opacity-90">重现西夏王朝盛世</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-accent"></i>
+                                <span class="text-sm text-gray-600">约30分钟</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-award text-green-500"></i>
+                                <span class="text-sm text-gray-600">精品</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">穿越回西夏王朝，体验宫廷生活，参与历史事件，感受千年前的辉煌文明。</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-accent/20 text-accent px-2 py-1 rounded">沉浸体验</span>
+                            <i class="fas fa-arrow-right text-accent"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 互动地图探索 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow interactive-hover" onclick="startExperience('interactive-map')">
+                    <div class="relative h-64">
+                        <img src="https://picsum.photos/id/1019/600/400" alt="互动地图探索" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-map mr-1"></i>地图导览
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold mb-1">互动地图探索</h3>
+                            <p class="text-sm opacity-90">西夏疆域全景导览</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-blue-600"></i>
+                                <span class="text-sm text-gray-600">自由探索</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-layer-group text-purple-500"></i>
+                                <span class="text-sm text-gray-600">多层次</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">在互动地图上探索西夏的政治、经济、文化分布，了解丝绸之路的重要节点。</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded">导览体验</span>
+                            <i class="fas fa-arrow-right text-blue-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 西夏文字学习 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow interactive-hover" onclick="startExperience('writing-learning')">
+                    <div class="relative h-64">
+                        <img src="https://picsum.photos/id/1016/600/400" alt="西夏文字学习" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-graduation-cap mr-1"></i>学习体验
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold mb-1">西夏文字学习</h3>
+                            <p class="text-sm opacity-90">解密神秘的方块文字</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-green-600"></i>
+                                <span class="text-sm text-gray-600">渐进学习</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-brain text-orange-500"></i>
+                                <span class="text-sm text-gray-600">智能适配</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">通过游戏化的方式学习西夏文字，从基础笔画到复杂字符，循序渐进掌握。</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded">教育体验</span>
+                            <i class="fas fa-arrow-right text-green-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 虚拟考古发掘 -->
+                <div class="bg-white rounded-xl overflow-hidden card-shadow interactive-hover" onclick="startExperience('archaeology')">
+                    <div class="relative h-64">
+                        <img src="https://picsum.photos/id/1027/600/400" alt="虚拟考古发掘" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-purple-600 text-white px-3 py-1 rounded-full text-sm">
+                                <i class="fas fa-tools mr-1"></i>考古体验
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold mb-1">虚拟考古发掘</h3>
+                            <p class="text-sm opacity-90">体验考古学家的工作</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-clock text-purple-600"></i>
+                                <span class="text-sm text-gray-600">约25分钟</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-certificate text-yellow-500"></i>
+                                <span class="text-sm text-gray-600">可获证书</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">模拟真实的考古发掘过程，使用专业工具挖掘文物，学习考古学知识。</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded">专业体验</span>
+                            <i class="fas fa-arrow-right text-purple-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 历史时间线 3D 体验 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">时光隧道</h2>
+                <p class="text-gray-600 text-lg">3D互动时间线，见证西夏王朝190年的历史变迁</p>
+            </div>
+
+            <div class="timeline-3d max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 建国时期 -->
+                    <div class="timeline-item bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-6 card-shadow" onclick="exploreTimeline('founding')">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4 floating-animation">
+                                <i class="fas fa-crown text-2xl text-primary"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-2">1038年</h3>
+                            <h4 class="font-bold text-primary mb-3">建国称帝</h4>
+                            <p class="text-gray-600 text-sm mb-4">李元昊建立西夏王朝，开启党项民族的辉煌历史</p>
+                            <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary/90 transition-colors">
+                                进入体验
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 发展时期 -->
+                    <div class="timeline-item bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-xl p-6 card-shadow" onclick="exploreTimeline('development')">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4 floating-animation" style="animation-delay: 0.5s;">
+                                <i class="fas fa-chart-line text-2xl text-secondary"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-2">1044-1139年</h3>
+                            <h4 class="font-bold text-secondary mb-3">发展壮大</h4>
+                            <p class="text-gray-600 text-sm mb-4">庆历和议后西夏进入相对稳定的发展期</p>
+                            <button class="px-4 py-2 bg-secondary text-white rounded-lg text-sm hover:bg-secondary/90 transition-colors">
+                                进入体验
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 鼎盛时期 -->
+                    <div class="timeline-item bg-gradient-to-br from-accent/5 to-accent/10 rounded-xl p-6 card-shadow" onclick="exploreTimeline('prosperity')">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4 floating-animation" style="animation-delay: 1s;">
+                                <i class="fas fa-star text-2xl text-accent"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-2">1139-1193年</h3>
+                            <h4 class="font-bold text-accent mb-3">仁宗盛世</h4>
+                            <p class="text-gray-600 text-sm mb-4">西夏文化艺术达到顶峰，疆域最为辽阔</p>
+                            <button class="px-4 py-2 bg-accent text-white rounded-lg text-sm hover:bg-accent/90 transition-colors">
+                                进入体验
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 衰落时期 -->
+                    <div class="timeline-item bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl p-6 card-shadow" onclick="exploreTimeline('decline')">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-gray-300 rounded-full flex items-center justify-center mx-auto mb-4 floating-animation" style="animation-delay: 1.5s;">
+                                <i class="fas fa-cloud-rain text-2xl text-gray-600"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-accent mb-2">1193-1227年</h3>
+                            <h4 class="font-bold text-gray-600 mb-3">王朝终结</h4>
+                            <p class="text-gray-600 text-sm mb-4">蒙古崛起，西夏在连年征战中走向衰落</p>
+                            <button class="px-4 py-2 bg-gray-600 text-white rounded-lg text-sm hover:bg-gray-700 transition-colors">
+                                进入体验
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 知识问答互动 -->
+    <section class="py-16 bg-gradient-to-br from-neutral/50 to-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">知识挑战</h2>
+                    <p class="text-gray-600 text-lg">测试您对西夏文化的了解程度，获得专属徽章</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-8 card-shadow">
+                    <div id="quizContainer" class="text-center">
+                        <div class="mb-8">
+                            <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-brain text-4xl text-primary"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-accent mb-4">西夏文化知识问答</h3>
+                            <p class="text-gray-600 mb-6">回答问题，测试您的西夏文化知识水平，完成挑战可获得专属成就徽章！</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                                <div class="bg-primary/5 rounded-lg p-4">
+                                    <i class="fas fa-medal text-primary text-xl mb-2"></i>
+                                    <h4 class="font-bold text-accent mb-1">青铜学者</h4>
+                                    <p class="text-sm text-gray-600">答对5题获得</p>
+                                </div>
+                                <div class="bg-secondary/10 rounded-lg p-4">
+                                    <i class="fas fa-trophy text-secondary text-xl mb-2"></i>
+                                    <h4 class="font-bold text-accent mb-1">白银专家</h4>
+                                    <p class="text-sm text-gray-600">答对8题获得</p>
+                                </div>
+                                <div class="bg-yellow-100 rounded-lg p-4">
+                                    <i class="fas fa-crown text-yellow-600 text-xl mb-2"></i>
+                                    <h4 class="font-bold text-accent mb-1">黄金大师</h4>
+                                    <p class="text-sm text-gray-600">全部答对获得</p>
+                                </div>
+                            </div>
+
+                            <button onclick="startQuiz()" class="px-8 py-4 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                                <i class="fas fa-play mr-2"></i>开始挑战
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 问答界面（初始隐藏） -->
+                    <div id="quizInterface" class="hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="text-sm text-gray-600">
+                                题目 <span id="currentQuestion">1</span> / <span id="totalQuestions">10</span>
+                            </div>
+                            <div class="text-sm text-gray-600">
+                                得分: <span id="currentScore">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-100 rounded-full h-2 mb-6">
+                            <div id="quizProgress" class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 10%"></div>
+                        </div>
+
+                        <div class="mb-8">
+                            <h4 id="questionText" class="text-xl font-bold text-accent mb-6">题目将在这里显示</h4>
+                            <div id="answerOptions" class="space-y-3">
+                                <!-- 选项将通过JavaScript动态生成 -->
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <button id="prevBtn" onclick="previousQuestion()" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors" disabled>
+                                上一题
+                            </button>
+                            <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors" disabled>
+                                下一题
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 结果界面（初始隐藏） -->
+                    <div id="quizResult" class="hidden text-center">
+                        <div class="mb-6">
+                            <div id="resultIcon" class="w-24 h-24 mx-auto mb-4"></div>
+                            <h3 id="resultTitle" class="text-2xl font-bold text-accent mb-2"></h3>
+                            <p id="resultDescription" class="text-gray-600 mb-6"></p>
+                            <div class="text-3xl font-bold text-primary mb-4">
+                                得分: <span id="finalScore">0</span>/100
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center space-x-4">
+                            <button onclick="restartQuiz()" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                重新挑战
+                            </button>
+                            <button onclick="shareResult()" class="px-6 py-3 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors">
+                                分享成绩
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社交分享与成就 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">我的成就</h2>
+                    <p class="text-gray-600 text-lg">记录您的学习足迹，分享探索成果</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <!-- 成就展示 -->
+                    <div class="bg-gradient-to-br from-primary/5 to-primary/10 rounded-xl p-8 card-shadow">
+                        <h3 class="text-2xl font-bold text-accent mb-6">获得的徽章</h3>
+                        <div class="grid grid-cols-3 gap-4" id="achievementBadges">
+                            <!-- 徽章将通过JavaScript动态生成 -->
+                        </div>
+                        <div class="mt-6 text-center">
+                            <p class="text-gray-600 text-sm">继续探索解锁更多徽章</p>
+                        </div>
+                    </div>
+
+                    <!-- 学习统计 -->
+                    <div class="bg-gradient-to-br from-secondary/5 to-secondary/10 rounded-xl p-8 card-shadow">
+                        <h3 class="text-2xl font-bold text-accent mb-6">学习统计</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">总学习时长</span>
+                                <span class="font-bold text-accent" id="totalTime">0分钟</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">完成体验数</span>
+                                <span class="font-bold text-accent" id="completedExperiences">0</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">问答正确率</span>
+                                <span class="font-bold text-accent" id="accuracy">0%</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">知识点掌握</span>
+                                <span class="font-bold text-accent" id="knowledgePoints">0/50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 分享功能 -->
+                <div class="bg-gradient-to-r from-neutral/50 to-neutral/30 rounded-xl p-8 text-center">
+                    <h3 class="text-2xl font-bold text-accent mb-4">分享您的探索之旅</h3>
+                    <p class="text-gray-600 mb-6">将您的学习成果分享给朋友，一起探索西夏文化的魅力</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <button onclick="shareToWeibo()" class="flex items-center px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors">
+                            <i class="fab fa-weibo mr-2"></i>分享到微博
+                        </button>
+                        <button onclick="shareToWechat()" class="flex items-center px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors">
+                            <i class="fab fa-weixin mr-2"></i>分享到微信
+                        </button>
+                        <button onclick="shareToQQ()" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-qq mr-2"></i>分享到QQ
+                        </button>
+                        <button onclick="copyLink()" class="flex items-center px-4 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600 transition-colors">
+                            <i class="fas fa-link mr-2"></i>复制链接
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 相关链接 -->
+    <section class="py-16 bg-neutral/30">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.8rem,3vw,3rem)] font-bold text-primary mb-4">继续探索</h2>
+                <p class="text-gray-600 text-lg">深入了解西夏文化的其他精彩内容</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <a href="history.html" class="bg-white rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                            <i class="fas fa-scroll text-xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">西夏历史</h3>
+                        <p class="text-gray-600 mb-4">了解您刚刚体验的历史背景和真实故事</p>
+                        <div class="flex items-center text-primary">
+                            <span class="font-medium">深入了解</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <a href="artifacts.html" class="bg-white rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-secondary/30 transition-colors">
+                            <i class="fas fa-gem text-xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">文物瑰宝</h3>
+                        <p class="text-gray-600 mb-4">查看真实的西夏文物和考古发现</p>
+                        <div class="flex items-center text-secondary">
+                            <span class="font-medium">查看文物</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+
+                    <a href="writing.html" class="bg-white rounded-xl p-6 card-shadow hover-scale group">
+                        <div class="w-12 h-12 bg-accent/20 rounded-lg flex items-center justify-center mb-4 group-hover:bg-accent/30 transition-colors">
+                            <i class="fas fa-language text-xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-2">西夏文字</h3>
+                        <p class="text-gray-600 mb-4">学习神秘的西夏文字系统</p>
+                        <div class="flex items-center text-accent">
+                            <span class="font-medium">学习文字</span>
+                            <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 体验模态框 -->
+    <div id="experienceModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-6xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 id="experienceModalTitle" class="text-2xl font-bold text-primary"></h2>
+                    <button id="closeExperienceModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="experienceModalContent" class="text-center">
+                    <!-- 内容将通过JavaScript动态填充 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-accent text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">夏</span>
+                        </div>
+                        <h3 class="text-xl font-bold">西夏文化网</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">致力于西夏文化的研究、保护和传承，通过数字化手段让更多人了解这一神秘而辉煌的古代文明。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速导航</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="history.html" class="text-gray-300 hover:text-white transition-colors">西夏历史</a></li>
+                        <li><a href="art.html" class="text-gray-300 hover:text-white transition-colors">西夏艺术</a></li>
+                        <li><a href="writing.html" class="text-gray-300 hover:text-white transition-colors">西夏文字</a></li>
+                        <li><a href="artifacts.html" class="text-gray-300 hover:text-white transition-colors">文物瑰宝</a></li>
+                        <li><a href="explore.html" class="text-gray-300 hover:text-white transition-colors">走进西夏</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系方式</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">宁夏银川市西夏区文化街88号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">0951-8888888</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">info@xixiaculture.com</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">友情链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">宁夏博物馆</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">故宫博物院</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">中国国家博物馆</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">敦煌研究院</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 西夏文化网 版权所有 | 宁ICP备2025001234号</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">隐私政策</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">使用条款</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">网站地图</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // 全局变量
+        let userProgress = {
+            visitedExperiences: 0,
+            achievements: 0,
+            totalTime: 0,
+            completedExperiences: 0,
+            quizAccuracy: 0,
+            knowledgePoints: 0
+        };
+
+        let currentQuiz = {
+            currentQuestion: 0,
+            score: 0,
+            questions: [],
+            answers: []
+        };
+
+        // 问答题库
+        const quizQuestions = [
+            {
+                question: "西夏王朝存在了多少年？",
+                options: ["150年", "190年", "200年", "180年"],
+                correct: 1,
+                explanation: "西夏王朝从1038年建立到1227年灭亡，共存在了190年。"
+            },
+            {
+                question: "西夏的开国皇帝是谁？",
+                options: ["李元昊", "李德明", "李继迁", "李仁孝"],
+                correct: 0,
+                explanation: "李元昊于1038年正式称帝，建立西夏王朝。"
+            },
+            {
+                question: "西夏文字是由谁创制的？",
+                options: ["李元昊", "野利仁荣", "骨勒茂才", "李仁孝"],
+                correct: 1,
+                explanation: "野利仁荣奉李元昊之命，于1036年创制了西夏文字。"
+            },
+            {
+                question: "西夏的都城是哪里？",
+                options: ["中兴府", "兴庆府", "西平府", "宁夏府"],
+                correct: 1,
+                explanation: "西夏定都兴庆府，即今天的宁夏银川市。"
+            },
+            {
+                question: "西夏与北宋签署的重要和约是？",
+                options: ["澶渊之盟", "庆历和议", "绍兴和议", "嘉定和议"],
+                correct: 1,
+                explanation: "1044年，西夏与北宋签署庆历和议，确立了西夏的独立地位。"
+            },
+            {
+                question: "西夏文字共有多少个字符？",
+                options: ["5000多个", "6000多个", "7000多个", "8000多个"],
+                correct: 1,
+                explanation: "西夏文字共有6000多个字符，结构复杂，笔画繁多。"
+            },
+            {
+                question: "西夏王陵被誉为什么？",
+                options: ["西方金字塔", "东方金字塔", "北方金字塔", "南方金字塔"],
+                correct: 1,
+                explanation: "西夏王陵因其规模宏大、保存完整而被誉为'东方金字塔'。"
+            },
+            {
+                question: "西夏的主要宗教信仰是？",
+                options: ["道教", "佛教", "儒教", "伊斯兰教"],
+                correct: 1,
+                explanation: "佛教是西夏的主要宗教信仰，深刻影响了西夏的文化艺术。"
+            },
+            {
+                question: "西夏最后一位皇帝是？",
+                options: ["李安全", "李遵顼", "李德旺", "李睍"],
+                correct: 3,
+                explanation: "李睍是西夏最后一位皇帝，1227年向蒙古投降后被杀。"
+            },
+            {
+                question: "黑水城发现的西夏文献大约有多少件？",
+                options: ["2万件", "3万件", "4万件", "5万件"],
+                correct: 1,
+                explanation: "黑水城发现的西夏文献约3万件，是研究西夏文化的珍贵资料。"
+            }
+        ];
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // 返回顶部按钮
+            const backToTopBtn = document.getElementById('backToTop');
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        backToTopBtn.classList.remove('opacity-0', 'invisible');
+                        backToTopBtn.classList.add('opacity-100', 'visible');
+                    } else {
+                        backToTopBtn.classList.add('opacity-0', 'invisible');
+                        backToTopBtn.classList.remove('opacity-100', 'visible');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // 体验模态框
+            const experienceModal = document.getElementById('experienceModal');
+            const closeExperienceModal = document.getElementById('closeExperienceModal');
+
+            if (closeExperienceModal && experienceModal) {
+                closeExperienceModal.addEventListener('click', () => {
+                    experienceModal.classList.add('hidden');
+                    document.body.style.overflow = '';
+                });
+
+                experienceModal.addEventListener('click', (e) => {
+                    if (e.target === experienceModal) {
+                        experienceModal.classList.add('hidden');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+
+            // 初始化用户数据
+            initializeUserData();
+            loadAchievementBadges();
+            updateUserStats();
+        });
+
+        // 滚动到指定部分
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 开始虚拟游览
+        function startVirtualTour() {
+            const modal = document.getElementById('experienceModal');
+            const title = document.getElementById('experienceModalTitle');
+            const content = document.getElementById('experienceModalContent');
+
+            title.textContent = '虚拟西夏王陵游览';
+            content.innerHTML = `
+                <div class="bg-black rounded-lg aspect-video mb-6 flex items-center justify-center">
+                    <div class="text-white text-center">
+                        <div class="text-6xl mb-4">🏛️</div>
+                        <h3 class="text-2xl font-bold mb-2">360° VR 虚拟游览</h3>
+                        <p class="text-lg mb-6">正在加载虚拟现实环境...</p>
+                        <div class="w-16 h-16 border-4 border-white border-t-transparent rounded-full animate-spin mx-auto"></div>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-4">
+                    欢迎来到西夏王陵虚拟游览！您将能够：
+                </p>
+                <ul class="text-left text-gray-600 mb-6 space-y-2">
+                    <li>• 360度观察王陵建筑的宏伟结构</li>
+                    <li>• 深入地下宫殿探索神秘空间</li>
+                    <li>• 近距离观察珍贵的文物和壁画</li>
+                    <li>• 了解每个区域的历史背景和文化意义</li>
+                </ul>
+                <p class="text-sm text-gray-500 mb-6">
+                    提示：使用鼠标拖拽可以改变视角，点击热点可以获取详细信息。
+                </p>
+                <button onclick="closeExperience()" class="px-6 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    开始体验
+                </button>
+            `;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            // 模拟体验完成
+            setTimeout(() => {
+                updateProgress('virtual-tour');
+            }, 3000);
+        }
+
+        // 开始具体体验
+        function startExperience(experienceType) {
+            const modal = document.getElementById('experienceModal');
+            const title = document.getElementById('experienceModalTitle');
+            const content = document.getElementById('experienceModalContent');
+
+            const experiences = {
+                'tomb-exploration': {
+                    title: '虚拟王陵探索',
+                    content: `
+                        <div class="bg-gradient-to-br from-primary/10 to-primary/5 rounded-lg p-8 mb-6">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">🏺</div>
+                                <h3 class="text-2xl font-bold text-accent mb-4">探索西夏王陵</h3>
+                                <p class="text-gray-600 mb-6">准备好开始您的考古探险之旅了吗？</p>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div class="bg-white rounded-lg p-3">
+                                        <i class="fas fa-clock text-primary mb-2"></i>
+                                        <div>预计时长：20分钟</div>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-3">
+                                        <i class="fas fa-trophy text-yellow-500 mb-2"></i>
+                                        <div>可获得：探索者徽章</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="closeExperience()" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            开始探索
+                        </button>
+                    `
+                },
+                '3d-artifacts': {
+                    title: '3D文物展示',
+                    content: `
+                        <div class="bg-gradient-to-br from-secondary/10 to-secondary/5 rounded-lg p-8 mb-6">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">💎</div>
+                                <h3 class="text-2xl font-bold text-accent mb-4">3D文物近距离观察</h3>
+                                <p class="text-gray-600 mb-6">旋转、放大，全方位欣赏西夏珍贵文物</p>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div class="bg-white rounded-lg p-3">
+                                        <i class="fas fa-mouse text-secondary mb-2"></i>
+                                        <div>鼠标操作：旋转视角</div>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-3">
+                                        <i class="fas fa-search-plus text-secondary mb-2"></i>
+                                        <div>滚轮：缩放大小</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="closeExperience()" class="px-8 py-3 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors">
+                            开始欣赏
+                        </button>
+                    `
+                },
+                'time-travel': {
+                    title: '时光穿越体验',
+                    content: `
+                        <div class="bg-gradient-to-br from-accent/10 to-accent/5 rounded-lg p-8 mb-6">
+                            <div class="text-center">
+                                <div class="text-6xl mb-4">⏰</div>
+                                <h3 class="text-2xl font-bold text-accent mb-4">穿越回西夏王朝</h3>
+                                <p class="text-gray-600 mb-6">体验1038年的宫廷生活，见证历史的重要时刻</p>
+                                <div class="grid grid-cols-1 gap-4 text-sm max-w-md mx-auto">
+                                    <div class="bg-white rounded-lg p-3 flex items-center">
+                                        <i class="fas fa-crown text-accent mr-3"></i>
+                                        <div>参与李元昊的登基大典</div>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-3 flex items-center">
+                                        <i class="fas fa-scroll text-accent mr-3"></i>
+                                        <div>见证西夏文字的创制过程</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="closeExperience()" class="px-8 py-3 bg-accent text-white rounded-lg hover:bg-accent/90 transition-colors">
+                            开始穿越
+                        </button>
+                    `
+                }
+            };
+
+            const experience = experiences[experienceType];
+            if (experience) {
+                title.textContent = experience.title;
+                content.innerHTML = experience.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+
+                // 模拟体验完成
+                setTimeout(() => {
+                    updateProgress(experienceType);
+                }, 2000);
+            }
+        }
+
+        // 探索时间线
+        function exploreTimeline(period) {
+            const modal = document.getElementById('experienceModal');
+            const title = document.getElementById('experienceModalTitle');
+            const content = document.getElementById('experienceModalContent');
+
+            const periods = {
+                founding: {
+                    title: '1038年 - 建国称帝',
+                    content: `
+                        <div class="timeline-experience">
+                            <div class="bg-gradient-to-br from-primary/10 to-primary/5 rounded-lg p-8 mb-6">
+                                <h3 class="text-2xl font-bold text-accent mb-4">李元昊建立西夏王朝</h3>
+                                <p class="text-gray-600 mb-6">1038年10月11日，党项族首领李元昊正式称帝，建立大夏国，史称西夏。</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="bg-white rounded-lg p-4">
+                                        <h4 class="font-bold text-accent mb-2">重要决策</h4>
+                                        <ul class="text-sm text-gray-600 space-y-1">
+                                            <li>• 改元天授礼法延祚</li>
+                                            <li>• 创制西夏文字</li>
+                                            <li>• 建立官制体系</li>
+                                            <li>• 制定法律条文</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-4">
+                                        <h4 class="font-bold text-accent mb-2">历史意义</h4>
+                                        <ul class="text-sm text-gray-600 space-y-1">
+                                            <li>• 党项族建立政权</li>
+                                            <li>• 三足鼎立格局形成</li>
+                                            <li>• 西北丝路重镇</li>
+                                            <li>• 多元文化融合</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                prosperity: {
+                    title: '1139-1193年 - 仁宗盛世',
+                    content: `
+                        <div class="timeline-experience">
+                            <div class="bg-gradient-to-br from-accent/10 to-accent/5 rounded-lg p-8 mb-6">
+                                <h3 class="text-2xl font-bold text-accent mb-4">西夏王朝的黄金时代</h3>
+                                <p class="text-gray-600 mb-6">李仁孝在位54年，是西夏历史上在位时间最长的皇帝，开创了"仁宗盛世"。</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="bg-white rounded-lg p-4">
+                                        <h4 class="font-bold text-accent mb-2">文化成就</h4>
+                                        <ul class="text-sm text-gray-600 space-y-1">
+                                            <li>• 建立科举制度</li>
+                                            <li>• 翻译佛教经典</li>
+                                            <li>• 艺术达到顶峰</li>
+                                            <li>• 文字学蓬勃发展</li>
+                                        </ul>
+                                    </div>
+                                    <div class="bg-white rounded-lg p-4">
+                                        <h4 class="font-bold text-accent mb-2">政治成就</h4>
+                                        <ul class="text-sm text-gray-600 space-y-1">
+                                            <li>• 疆域达到最大</li>
+                                            <li>• 政治制度完善</li>
+                                            <li>• 外交关系稳定</li>
+                                            <li>• 经济繁荣发展</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            const period = periods[period];
+            if (period) {
+                title.textContent = period.title;
+                content.innerHTML = period.content + `
+                    <button onclick="closeExperience()" class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                        继续探索
+                    </button>
+                `;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // 开始问答
+        function startQuiz() {
+            currentQuiz = {
+                currentQuestion: 0,
+                score: 0,
+                questions: [...quizQuestions],
+                answers: new Array(quizQuestions.length).fill(null)
+            };
+
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('quizInterface').classList.remove('hidden');
+            document.getElementById('totalQuestions').textContent = quizQuestions.length;
+            
+            showQuestion();
+        }
+
+        // 显示题目
+        function showQuestion() {
+            const question = currentQuiz.questions[currentQuiz.currentQuestion];
+            
+            document.getElementById('currentQuestion').textContent = currentQuiz.currentQuestion + 1;
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('quizProgress').style.width = `${((currentQuiz.currentQuestion + 1) / quizQuestions.length) * 100}%`;
+
+            const optionsContainer = document.getElementById('answerOptions');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = `w-full p-4 text-left border-2 border-gray-200 rounded-lg hover:border-primary hover:bg-primary/5 transition-colors ${
+                    currentQuiz.answers[currentQuiz.currentQuestion] === index ? 'border-primary bg-primary/10' : ''
+                }`;
+                button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+                button.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+
+            // 更新按钮状态
+            document.getElementById('prevBtn').disabled = currentQuiz.currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = currentQuiz.answers[currentQuiz.currentQuestion] === null;
+            document.getElementById('nextBtn').textContent = 
+                currentQuiz.currentQuestion === quizQuestions.length - 1 ? '完成答题' : '下一题';
+        }
+
+        // 选择答案
+        function selectAnswer(answerIndex) {
+            currentQuiz.answers[currentQuiz.currentQuestion] = answerIndex;
+            document.getElementById('nextBtn').disabled = false;
+            
+            // 更新选项样式
+            const options = document.getElementById('answerOptions').children;
+            for (let i = 0; i < options.length; i++) {
+                if (i === answerIndex) {
+                    options[i].className = options[i].className.replace('border-gray-200', 'border-primary');
+                    options[i].className += ' bg-primary/10';
+                } else {
+                    options[i].className = options[i].className.replace('border-primary bg-primary/10', 'border-gray-200');
+                }
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (currentQuiz.currentQuestion < quizQuestions.length - 1) {
+                currentQuiz.currentQuestion++;
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // 上一题
+        function previousQuestion() {
+            if (currentQuiz.currentQuestion > 0) {
+                currentQuiz.currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // 完成问答
+        function finishQuiz() {
+            // 计算得分
+            let correct = 0;
+            for (let i = 0; i < quizQuestions.length; i++) {
+                if (currentQuiz.answers[i] === quizQuestions[i].correct) {
+                    correct++;
+                }
+            }
+            
+            currentQuiz.score = Math.round((correct / quizQuestions.length) * 100);
+            
+            // 显示结果
+            document.getElementById('quizInterface').classList.add('hidden');
+            document.getElementById('quizResult').classList.remove('hidden');
+            
+            const resultIcon = document.getElementById('resultIcon');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultDescription = document.getElementById('resultDescription');
+            
+            if (currentQuiz.score >= 80) {
+                resultIcon.innerHTML = '<i class="fas fa-crown text-6xl text-yellow-500"></i>';
+                resultTitle.textContent = '黄金大师';
+                resultDescription.textContent = '恭喜！您对西夏文化有着深入的了解，获得黄金大师徽章！';
+                updateAchievement('golden-master');
+            } else if (currentQuiz.score >= 60) {
+                resultIcon.innerHTML = '<i class="fas fa-trophy text-6xl text-gray-400"></i>';
+                resultTitle.textContent = '白银专家';
+                resultDescription.textContent = '很棒！您已经掌握了西夏文化的核心知识，获得白银专家徽章！';
+                updateAchievement('silver-expert');
+            } else if (currentQuiz.score >= 40) {
+                resultIcon.innerHTML = '<i class="fas fa-medal text-6xl text-orange-600"></i>';
+                resultTitle.textContent = '青铜学者';
+                resultDescription.textContent = '不错！您已经开始了解西夏文化，获得青铜学者徽章！';
+                updateAchievement('bronze-scholar');
+            } else {
+                resultIcon.innerHTML = '<i class="fas fa-book text-6xl text-gray-500"></i>';
+                resultTitle.textContent = '继续学习';
+                resultDescription.textContent = '建议您多了解一些西夏文化知识后再来挑战。';
+            }
+            
+            document.getElementById('finalScore').textContent = currentQuiz.score;
+            
+            // 更新用户统计
+            userProgress.quizAccuracy = currentQuiz.score;
+            updateUserStats();
+        }
+
+        // 重新开始问答
+        function restartQuiz() {
+            document.getElementById('quizResult').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+        }
+
+        // 分享结果
+        function shareResult() {
+            const text = `我在西夏文化网的知识问答中获得了${currentQuiz.score}分！快来测试你的西夏文化知识吧！`;
+            if (navigator.share) {
+                navigator.share({
+                    title: '西夏文化知识问答结果',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                // 复制到剪贴板
+                navigator.clipboard.writeText(text + ' ' + window.location.href).then(() => {
+                    alert('结果已复制到剪贴板！');
+                });
+            }
+        }
+
+        // 关闭体验
+        function closeExperience() {
+            document.getElementById('experienceModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // 更新进度
+        function updateProgress(experienceType) {
+            userProgress.visitedExperiences++;
+            userProgress.completedExperiences++;
+            userProgress.totalTime += Math.floor(Math.random() * 20) + 10; // 随机添加10-30分钟
+            
+            updateUserStats();
+            
+            // 检查是否获得新徽章
+            if (userProgress.completedExperiences >= 5) {
+                updateAchievement('explorer');
+            }
+            if (userProgress.totalTime >= 120) {
+                updateAchievement('time-traveler');
+            }
+        }
+
+        // 更新成就
+        function updateAchievement(achievementType) {
+            userProgress.achievements++;
+            userProgress.knowledgePoints += 5;
+            updateUserStats();
+            loadAchievementBadges();
+            
+            // 显示成就通知（这里可以添加更炫酷的动效）
+            alert('恭喜获得新徽章！');
+        }
+
+        // 初始化用户数据
+        function initializeUserData() {
+            // 从localStorage读取用户数据（实际应用中应该从服务器获取）
+            const savedProgress = localStorage.getItem('xixiaProgress');
+            if (savedProgress) {
+                userProgress = JSON.parse(savedProgress);
+            }
+        }
+
+        // 更新用户统计显示
+        function updateUserStats() {
+            document.getElementById('visitedCount').textContent = userProgress.visitedExperiences;
+            document.getElementById('achievementCount').textContent = userProgress.achievements;
+            document.getElementById('totalTime').textContent = userProgress.totalTime + '分钟';
+            document.getElementById('completedExperiences').textContent = userProgress.completedExperiences;
+            document.getElementById('accuracy').textContent = userProgress.quizAccuracy + '%';
+            document.getElementById('knowledgePoints').textContent = userProgress.knowledgePoints + '/50';
+            
+            // 更新进度条
+            const progress = Math.min((userProgress.knowledgePoints / 50) * 100, 100);
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // 保存到localStorage
+            localStorage.setItem('xixiaProgress', JSON.stringify(userProgress));
+        }
+
+        // 加载成就徽章
+        function loadAchievementBadges() {
+            const container = document.getElementById('achievementBadges');
+            const badges = [
+                { id: 'explorer', name: '探索者', icon: 'fa-compass', earned: userProgress.completedExperiences >= 5 },
+                { id: 'scholar', name: '学者', icon: 'fa-graduation-cap', earned: userProgress.knowledgePoints >= 20 },
+                { id: 'time-traveler', name: '时光旅人', icon: 'fa-clock', earned: userProgress.totalTime >= 120 },
+                { id: 'bronze-scholar', name: '青铜学者', icon: 'fa-medal', earned: false },
+                { id: 'silver-expert', name: '白银专家', icon: 'fa-trophy', earned: false },
+                { id: 'golden-master', name: '黄金大师', icon: 'fa-crown', earned: false }
+            ];
+
+            container.innerHTML = badges.map(badge => `
+                <div class="text-center p-3 rounded-lg ${badge.earned ? 'bg-primary/10' : 'bg-gray-100'}">
+                    <i class="fas ${badge.icon} text-2xl ${badge.earned ? 'text-primary' : 'text-gray-400'} mb-2"></i>
+                    <div class="text-xs font-medium ${badge.earned ? 'text-accent' : 'text-gray-400'}">${badge.name}</div>
+                </div>
+            `).join('');
+        }
+
+        // 社交分享函数
+        function shareToWeibo() {
+            const text = `我正在西夏文化网探索神秘的西夏王朝，已经获得了${userProgress.achievements}个徽章！`;
+            window.open(`https://service.weibo.com/share/share.php?url=${encodeURIComponent(window.location.href)}&title=${encodeURIComponent(text)}`);
+        }
+
+        function shareToWechat() {
+            alert('请使用微信扫一扫功能分享此页面');
+        }
+
+        function shareToQQ() {
+            const text = `探索西夏文化，发现千年文明的魅力！`;
+            window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodeURIComponent(window.location.href)}&title=${encodeURIComponent(text)}`);
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('链接已复制到剪贴板！');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西夏文化网 | 传承千年文明，探索神秘王朝</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B0000', // 深红色 - 西夏文化象征色
+                        secondary: '#D2B48C', // 棕褐色 - 西夏建筑特色
+                        accent: '#4A3C2D', // 深褐色 - 辅助色
+                        neutral: '#F5F5DC', // 米白色 - 背景色
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.05);
+            }
+            .card-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            }
+            .nav-shadow {
+                box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            }
+            .xixia-pattern {
+                background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D2B48C' fill-opacity='0.1'%3E%3Cpath d='M10 10L5 5h10l-5 5z'/%3E%3C/g%3E%3C/svg%3E");
+            }
+            .shake {
+                animation: shake 0.5s ease-in-out;
+            }
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+            .fade-in {
+                animation: fadeIn 0.3s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(-10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+</head>
+<body class="bg-neutral font-sans text-accent">
+    <!-- Toast 通知组件 -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-[60] space-y-2"></div>
+
+    <!-- 1. 网站标志(LOGO) + 2. 导航条 + 5. 搜索栏 + 7. 用户入口 -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm nav-shadow transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- 网站标志 -->
+                <a href="#" class="flex items-center group">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center text-white shadow-lg group-hover:shadow-xl transition-all duration-300">
+                        <span class="text-xl md:text-2xl font-bold">夏</span>
+                    </div>
+                    <div class="ml-3">
+                        <span class="text-xl md:text-2xl font-bold text-primary">西夏文化网</span>
+                        <p class="text-xs text-gray-500 hidden md:block">传承千年文明</p>
+                    </div>
+                </a>
+
+                <!-- 主导航 - 桌面版 -->
+                <nav class="hidden lg:flex space-x-8">
+                    <a href="index.html" class="text-primary font-medium border-b-2 border-primary">首页</a>
+                    <a href="history.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏历史</a>
+                    <a href="art.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏艺术</a>
+                    <a href="writing.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">西夏文字</a>
+                    <a href="artifacts.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">文物瑰宝</a>
+                    <a href="explore.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">走进西夏</a>
+                    <a href="news.html" class="text-accent font-medium hover:text-primary transition-colors hover:border-b-2 hover:border-primary">新闻资讯</a>
+                </nav>
+
+                <!-- 搜索栏和用户入口 -->
+                <div class="flex items-center space-x-4">
+                    <!-- 搜索栏 -->
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="搜索西夏文化..." class="w-48 lg:w-60 py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                        <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary transition-colors">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+
+                    <!-- 用户入口 -->
+                    <div id="userSection">
+                        <!-- 未登录状态 -->
+                        <div id="guestSection">
+                            <button id="loginBtn" class="px-4 py-2 rounded-full bg-primary text-white hover:bg-primary/90 transition-colors font-medium">
+                                <i class="fas fa-user mr-1"></i> 登录
+                            </button>
+                        </div>
+
+                        <!-- 已登录状态 -->
+                        <div id="userLoggedSection" class="hidden relative">
+                            <button id="userDropdownBtn" class="flex items-center space-x-2 px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors">
+                                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <span id="userDisplayName" class="font-medium text-accent hidden md:block">用户</span>
+                                <i class="fas fa-chevron-down text-sm text-gray-500"></i>
+                            </button>
+
+                            <!-- 用户下拉菜单 -->
+                            <div id="userDropdownMenu" class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-100 hidden">
+                                <div class="py-2">
+                                    <div class="px-4 py-2 border-b border-gray-100">
+                                        <p class="text-sm font-medium text-accent" id="dropdownUserName">用户名</p>
+                                        <p class="text-xs text-gray-500" id="dropdownUserEmail">email@example.com</p>
+                                    </div>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                                        <i class="fas fa-user-circle mr-2"></i>个人资料
+                                    </a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                                        <i class="fas fa-heart mr-2"></i>我的收藏
+                                    </a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                                        <i class="fas fa-history mr-2"></i>浏览历史
+                                    </a>
+                                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors">
+                                        <i class="fas fa-cog mr-2"></i>设置
+                                    </a>
+                                    <div class="border-t border-gray-100 mt-1 pt-1">
+                                        <button id="logoutBtn" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors">
+                                            <i class="fas fa-sign-out-alt mr-2"></i>退出登录
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 移动端菜单按钮 -->
+                    <button id="mobileMenuBtn" class="lg:hidden text-accent hover:text-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-white border-t border-gray-100">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <!-- 移动端搜索 -->
+                <div class="relative md:hidden">
+                    <input type="text" placeholder="搜索西夏文化..." class="w-full py-2 px-4 pr-10 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-primary">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <!-- 移动端导航链接 -->
+                <a href="index.html" class="block py-2 text-primary font-medium">首页</a>
+                <a href="history.html" class="block py-2 text-accent hover:text-primary">西夏历史</a>
+                <a href="art.html" class="block py-2 text-accent hover:text-primary">西夏艺术</a>
+                <a href="writing.html" class="block py-2 text-accent hover:text-primary">西夏文字</a>
+                <a href="artifacts.html" class="block py-2 text-accent hover:text-primary">文物瑰宝</a>
+                <a href="explore.html" class="block py-2 text-accent hover:text-primary">走进西夏</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 6. 广告轮播区域 -->
+    <section class="relative h-[500px] md:h-[600px] overflow-hidden xixia-pattern">
+        <div id="carousel" class="relative h-full">
+            <!-- 轮播图片1 - 西夏王陵 -->
+            <div class="carousel-item absolute inset-0 opacity-100 transition-opacity duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30 z-10"></div>
+                <img src="https://picsum.photos/id/1015/1600/900" alt="西夏王陵遗址" class="w-full h-full object-cover">
+                <div class="absolute inset-0 z-20 flex items-center">
+                    <div class="container mx-auto px-6 md:px-12">
+                        <h1 class="text-[clamp(2rem,5vw,4rem)] font-bold text-white text-shadow mb-4">探索神秘的西夏王陵</h1>
+                        <p class="text-[clamp(1rem,2vw,1.5rem)] text-white/90 text-shadow mb-8 max-w-3xl">千年前的党项王朝在贺兰山脚下留下了震撼世人的皇家陵园，等待您的探索与发现</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="artifacts.html" class="inline-block px-8 py-4 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                                探索文物 <i class="fas fa-gem ml-2"></i>
+                            </a>
+                            <a href="history.html" class="inline-block px-8 py-4 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+                                了解历史 <i class="fas fa-book ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 轮播图片2 - 西夏文字 -->
+            <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30 z-10"></div>
+                <img src="https://picsum.photos/id/1019/1600/900" alt="西夏文字石刻" class="w-full h-full object-cover">
+                <div class="absolute inset-0 z-20 flex items-center">
+                    <div class="container mx-auto px-6 md:px-12">
+                        <h1 class="text-[clamp(2rem,5vw,4rem)] font-bold text-white text-shadow mb-4">破译千年神秘文字</h1>
+                        <p class="text-[clamp(1rem,2vw,1.5rem)] text-white/90 text-shadow mb-8 max-w-3xl">走进西夏文字的奇妙世界，感受古代党项民族的文化智慧与创造力</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="writing.html" class="inline-block px-8 py-4 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                                学习文字 <i class="fas fa-language ml-2"></i>
+                            </a>
+                            <a href="explore.html" class="inline-block px-8 py-4 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+                                互动体验 <i class="fas fa-hands ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 轮播图片3 - 西夏艺术 -->
+            <div class="carousel-item absolute inset-0 opacity-0 transition-opacity duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30 z-10"></div>
+                <img src="https://picsum.photos/id/1036/1600/900" alt="西夏壁画艺术" class="w-full h-full object-cover">
+                <div class="absolute inset-0 z-20 flex items-center">
+                    <div class="container mx-auto px-6 md:px-12">
+                        <h1 class="text-[clamp(2rem,5vw,4rem)] font-bold text-white text-shadow mb-4">欣赏绝美艺术瑰宝</h1>
+                        <p class="text-[clamp(1rem,2vw,1.5rem)] text-white/90 text-shadow mb-8 max-w-3xl">精美的壁画、雕塑与工艺品展现了西夏王朝高超的艺术造诣与审美品味</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="art.html" class="inline-block px-8 py-4 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                                艺术鉴赏 <i class="fas fa-palette ml-2"></i>
+                            </a>
+                            <a href="artifacts.html" class="inline-block px-8 py-4 bg-white/20 backdrop-blur-sm text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+                                文物展示 <i class="fas fa-museum ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 轮播控制 -->
+        <button id="prevSlide" class="absolute left-4 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="nextSlide" class="absolute right-4 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm text-white hover:bg-white/30 transition-colors">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- 轮播指示器 -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-30 flex space-x-3">
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-100 transition-opacity"></button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-50 transition-opacity"></button>
+            <button class="carousel-dot w-3 h-3 rounded-full bg-white opacity-50 transition-opacity"></button>
+        </div>
+    </section>
+
+    <!-- 4. 内容列表 - 核心模块展示 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,3rem)] font-bold text-primary mb-4">探索西夏文明</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto text-lg">深入了解这个神秘而辉煌的古代王朝，从历史文献到艺术瑰宝，全方位感受西夏文化的独特魅力</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 西夏王陵探秘 -->
+                <div class="bg-neutral rounded-xl overflow-hidden card-shadow hover-scale group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1018/600/400" alt="西夏王陵" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-monument mr-2"></i>
+                            <span>王陵遗址</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">西夏王陵探秘</h3>
+                        <p class="text-gray-600 mb-4">贺兰山麓的神秘陵园，埋藏着西夏王朝九位皇帝的千年秘密。每一座陵墓都是历史的见证，每一块砖石都在诉说着古老的传说。</p>
+                        <a href="artifacts.html" class="text-primary font-medium hover:underline flex items-center">
+                            详细探索 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 黑水城文献展 -->
+                <div class="bg-neutral rounded-xl overflow-hidden card-shadow hover-scale group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1016/600/400" alt="西夏文献" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-scroll mr-2"></i>
+                            <span>古籍文献</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">黑水城文献展</h3>
+                        <p class="text-gray-600 mb-4">来自额济纳河畔的珍贵文献，保存完好的西夏古籍为我们打开了了解这个神秘王朝的重要窗口。</p>
+                        <a href="writing.html" class="text-primary font-medium hover:underline flex items-center">
+                            查看文献 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 西夏壁画赏析 -->
+                <div class="bg-neutral rounded-xl overflow-hidden card-shadow hover-scale group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1017/600/400" alt="西夏壁画" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-brush mr-2"></i>
+                            <span>艺术瑰宝</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">西夏壁画赏析</h3>
+                        <p class="text-gray-600 mb-4">石窟中的绚烂壁画展现了西夏独特的艺术风格，融合了汉、藏、回鹘等多元文化的精髓。</p>
+                        <a href="art.html" class="text-primary font-medium hover:underline flex items-center">
+                            艺术欣赏 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 党项文化传承 -->
+                <div class="bg-neutral rounded-xl overflow-hidden card-shadow hover-scale group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1020/600/400" alt="党项文化" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-users mr-2"></i>
+                            <span>民族文化</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">党项文化传承</h3>
+                        <p class="text-gray-600 mb-4">了解党项族从草原走向中原的历史轨迹，探索这个勇敢民族独特的文化传统和生活方式。</p>
+                        <a href="history.html" class="text-primary font-medium hover:underline flex items-center">
+                            了解历史 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 西夏文字解密 -->
+                <div class="bg-neutral rounded-xl overflow-hidden card-shadow hover-scale group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1021/600/400" alt="西夏文字" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-language mr-2"></i>
+                            <span>文字系统</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">西夏文字解密</h3>
+                        <p class="text-gray-600 mb-4">由野利仁荣创制的西夏文字承载着丰富的历史信息，每一个字符都是文明智慧的结晶。</p>
+                        <a href="writing.html" class="text-primary font-medium hover:underline flex items-center">
+                            学习文字 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 互动体验馆 -->
+                <div class="bg-neutral rounded-xl overflow-hidden card-shadow hover-scale group">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1022/600/400" alt="互动体验" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-vr-cardboard mr-2"></i>
+                            <span>互动体验</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-accent mb-3">虚拟体验馆</h3>
+                        <p class="text-gray-600 mb-4">通过现代科技手段，身临其境地体验西夏王朝的宫廷生活，感受千年前的辉煌文明。</p>
+                        <a href="explore.html" class="text-primary font-medium hover:underline flex items-center">
+                            立即体验 <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 最新动态 -->
+    <section class="py-16 bg-neutral/50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,3rem)] font-bold text-primary mb-4">最新动态</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">关注西夏文化研究的最新进展和重要发现</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- 主要新闻 -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl overflow-hidden card-shadow hover-scale">
+                        <div class="h-64 md:h-80 overflow-hidden">
+                            <img src="https://picsum.photos/id/1027/800/600" alt="考古新发现" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center text-sm text-primary mb-3">
+                                <i class="fas fa-calendar mr-2"></i>
+                                <span>2025年5月30日</span>
+                                <span class="mx-2">•</span>
+                                <i class="fas fa-tag mr-1"></i>
+                                <span>重大发现</span>
+                            </div>
+                            <h3 class="text-2xl font-bold text-accent mb-3">2025年西夏陵考古新发现震撼学界</h3>
+                            <p class="text-gray-600 mb-4 leading-relaxed">近日，考古团队在西夏三号陵发现了完整的地宫结构和大量珍贵文物，包括金银器皿、丝绸织物和重要的西夏文碑刻。这一发现为研究西夏丧葬文化和社会制度提供了前所未有的实物资料，被誉为近年来西夏考古最重要的突破。</p>
+                            <a href="#" class="text-primary font-medium hover:underline flex items-center">
+                                了解详情 <i class="fas fa-arrow-right ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 侧边新闻 -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>2025-05-25</span>
+                        </div>
+                        <h4 class="font-bold text-accent mb-2">西夏文数字化项目启动</h4>
+                        <p class="text-gray-600 text-sm mb-3">全球首个西夏文字数字化识别系统正式上线，将大幅提升文献研究效率。</p>
+                        <a href="#" class="text-primary text-sm font-medium hover:underline">查看详情</a>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>2025-05-20</span>
+                        </div>
+                        <h4 class="font-bold text-accent mb-2">国际西夏学术会议召开</h4>
+                        <p class="text-gray-600 text-sm mb-3">来自15个国家的专家学者齐聚银川，共同探讨西夏学最新研究成果。</p>
+                        <a href="#" class="text-primary text-sm font-medium hover:underline">查看详情</a>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                        <div class="flex items-center text-sm text-primary mb-2">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>2025-05-15</span>
+                        </div>
+                        <h4 class="font-bold text-accent mb-2">西夏文物特展开幕</h4>
+                        <p class="text-gray-600 text-sm mb-3">《千年回望·西夏文明展》在故宫博物院隆重开幕，展出珍贵文物200余件。</p>
+                        <a href="#" class="text-primary text-sm font-medium hover:underline">查看详情</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 文化指南 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,3rem)] font-bold text-primary mb-4">文化指南</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">为您提供全面的西夏文化学习和参观指导</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 参观指南 -->
+                <div class="bg-gradient-to-br from-primary to-primary/80 rounded-xl p-6 text-white hover-scale">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-map-marked-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">参观指南</h3>
+                    <p class="text-white/90 mb-4 text-sm">详细的景点介绍、参观路线和注意事项，让您的西夏之旅更加充实。</p>
+                    <a href="#" class="text-white font-medium hover:underline flex items-center">
+                        查看指南 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- 文献查阅 -->
+                <div class="bg-gradient-to-br from-secondary to-secondary/80 rounded-xl p-6 text-white hover-scale">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-book-open text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">文献查阅</h3>
+                    <p class="text-white/90 mb-4 text-sm">提供丰富的西夏文献资料库，支持在线查阅和下载学术资源。</p>
+                    <a href="#" class="text-white font-medium hover:underline flex items-center">
+                        进入图书馆 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- 学习工具 -->
+                <div class="bg-gradient-to-br from-accent to-accent/80 rounded-xl p-6 text-white hover-scale">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">学习工具</h3>
+                    <p class="text-white/90 mb-4 text-sm">西夏文字学习工具、发音指导和互动练习，助您掌握西夏文化。</p>
+                    <a href="#" class="text-white font-medium hover:underline flex items-center">
+                        开始学习 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- 专家答疑 -->
+                <div class="bg-gradient-to-br from-green-600 to-green-500 rounded-xl p-6 text-white hover-scale">
+                    <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-user-graduate text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">专家答疑</h3>
+                    <p class="text-white/90 mb-4 text-sm">权威专家在线答疑，为您解答西夏文化相关的学术问题。</p>
+                    <a href="#" class="text-white font-medium hover:underline flex items-center">
+                        咨询专家 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 增强版登录/注册模态框 -->
+    <div id="authModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-xl w-full max-w-md mx-4 overflow-hidden shadow-2xl">
+            <div class="flex">
+                <button id="loginTab" class="w-1/3 py-4 text-sm md:text-base font-medium bg-primary text-white transition-colors">登录</button>
+                <button id="registerTab" class="w-1/3 py-4 text-sm md:text-base font-medium bg-gray-100 text-accent transition-colors">注册</button>
+                <button id="forgotTab" class="w-1/3 py-4 text-sm md:text-base font-medium bg-gray-100 text-accent transition-colors">找回密码</button>
+            </div>
+
+            <!-- 登录表单 -->
+            <div id="loginForm" class="p-6">
+                <h2 class="text-2xl font-bold text-center mb-6 text-primary">用户登录</h2>
+                <form id="loginFormElement">
+                    <div class="mb-4">
+                        <label for="loginUsername" class="block text-sm font-medium mb-1">用户名/邮箱</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" id="loginUsername" class="w-full py-2 px-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入用户名或邮箱" required>
+                        </div>
+                        <div class="text-red-500 text-xs mt-1 hidden" id="loginUsernameError"></div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="loginPassword" class="block text-sm font-medium mb-1">密码</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" id="loginPassword" class="w-full py-2 px-10 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入密码" required>
+                            <button type="button" id="toggleLoginPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="text-red-500 text-xs mt-1 hidden" id="loginPasswordError"></div>
+                    </div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="rememberMe" class="mr-2 h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            <label for="rememberMe" class="text-sm">记住我</label>
+                        </div>
+                        <button type="button" id="showForgotForm" class="text-sm text-primary hover:underline">忘记密码？</button>
+                    </div>
+                    <button type="submit" id="loginSubmitBtn" class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                        <span>登录</span>
+                        <i class="fas fa-spinner fa-spin ml-2 hidden" id="loginSpinner"></i>
+                    </button>
+                </form>
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-600">还没有账号？
+                        <button id="showRegisterForm" class="text-primary hover:underline">立即注册</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 注册表单 -->
+            <div id="registerForm" class="p-6 hidden">
+                <h2 class="text-2xl font-bold text-center mb-6 text-primary">用户注册</h2>
+                <form id="registerFormElement">
+                    <div class="mb-4">
+                        <label for="registerUsername" class="block text-sm font-medium mb-1">用户名</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input type="text" id="registerUsername" class="w-full py-2 px-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入用户名" required>
+                        </div>
+                        <div class="text-red-500 text-xs mt-1 hidden" id="registerUsernameError"></div>
+                        <div class="text-gray-500 text-xs mt-1">用户名长度3-20位，只能包含字母、数字和下划线</div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="registerEmail" class="block text-sm font-medium mb-1">邮箱</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-envelope"></i>
+                            </span>
+                            <input type="email" id="registerEmail" class="w-full py-2 px-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入邮箱" required>
+                        </div>
+                        <div class="text-red-500 text-xs mt-1 hidden" id="registerEmailError"></div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="registerPassword" class="block text-sm font-medium mb-1">密码</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" id="registerPassword" class="w-full py-2 px-10 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入密码" required>
+                            <button type="button" id="toggleRegisterPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="text-red-500 text-xs mt-1 hidden" id="registerPasswordError"></div>
+                        <div class="text-gray-500 text-xs mt-1">密码长度6-20位，包含字母和数字</div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="registerConfirmPassword" class="block text-sm font-medium mb-1">确认密码</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                            <input type="password" id="registerConfirmPassword" class="w-full py-2 px-10 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请再次输入密码" required>
+                            <button type="button" id="toggleRegisterConfirmPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="text-red-500 text-xs mt-1 hidden" id="registerConfirmPasswordError"></div>
+                    </div>
+                    <div class="mb-6">
+                        <div class="flex items-start">
+                            <input type="checkbox" id="agreeTerms" class="mr-2 h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded mt-0.5" required>
+                            <label for="agreeTerms" class="text-sm text-gray-600">
+                                我已阅读并同意 <a href="#" class="text-primary hover:underline">用户协议</a> 和 <a href="#" class="text-primary hover:underline">隐私政策</a>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" id="registerSubmitBtn" class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                        <span>注册</span>
+                        <i class="fas fa-spinner fa-spin ml-2 hidden" id="registerSpinner"></i>
+                    </button>
+                </form>
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-600">已有账号？
+                        <button id="showLoginForm" class="text-primary hover:underline">立即登录</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 找回密码表单 -->
+            <div id="forgotPasswordForm" class="p-6 hidden">
+                <h2 class="text-2xl font-bold text-center mb-6 text-primary">找回密码</h2>
+                <form id="forgotPasswordFormElement">
+                    <div class="mb-4">
+                        <label for="forgotEmail" class="block text-sm font-medium mb-1">邮箱地址</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                <i class="fas fa-envelope"></i>
+                            </span>
+                            <input type="email" id="forgotEmail" class="w-full py-2 px-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入注册邮箱" required>
+                        </div>
+                        <div class="text-red-500 text-xs mt-1 hidden" id="forgotEmailError"></div>
+                    </div>
+                    <div class="mb-6">
+                        <p class="text-sm text-gray-600">我们将向您的邮箱发送密码重置链接，请查收邮件并按照提示操作。</p>
+                    </div>
+                    <button type="submit" id="forgotSubmitBtn" class="w-full py-3 bg-primary text-white rounded-lg font-medium hover:bg-primary/90 transition-colors">
+                        <span>发送重置链接</span>
+                        <i class="fas fa-spinner fa-spin ml-2 hidden" id="forgotSpinner"></i>
+                    </button>
+                </form>
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-600">想起密码了？
+                        <button id="backToLoginForm" class="text-primary hover:underline">返回登录</button>
+                    </p>
+                </div>
+            </div>
+
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 9. 版权所有 + 10. 友情链接 -->
+    <footer class="bg-accent text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- 关于我们 -->
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">夏</span>
+                        </div>
+                        <h3 class="text-xl font-bold">西夏文化网</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 leading-relaxed">致力于西夏文化的研究、保护和传承，通过数字化手段让更多人了解这一神秘而辉煌的古代文明。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-white hover:text-primary transition-colors">
+                            <i class="fab fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-primary transition-colors">
+                            <i class="fab fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-primary transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-primary transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 快速导航 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速导航</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="history.html" class="text-gray-300 hover:text-white transition-colors">西夏历史</a></li>
+                        <li><a href="art.html" class="text-gray-300 hover:text-white transition-colors">西夏艺术</a></li>
+                        <li><a href="writing.html" class="text-gray-300 hover:text-white transition-colors">西夏文字</a></li>
+                        <li><a href="artifacts.html" class="text-gray-300 hover:text-white transition-colors">文物瑰宝</a></li>
+                        <li><a href="explore.html" class="text-gray-300 hover:text-white transition-colors">走进西夏</a></li>
+                    </ul>
+                </div>
+
+                <!-- 联系方式 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">联系方式</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">宁夏银川市西夏区文化街88号</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">0951-8888888</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">info@xixiaculture.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock mt-1 mr-3 text-primary"></i>
+                            <span class="text-gray-300">周一至周日 9:00-18:00</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 友情链接 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4">友情链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="https://www.nxbwg.com" class="text-gray-300 hover:text-white transition-colors flex items-center">
+                            <i class="fas fa-external-link-alt mr-2 text-xs"></i>宁夏博物馆
+                        </a></li>
+                        <li><a href="https://www.dpm.org.cn" class="text-gray-300 hover:text-white transition-colors flex items-center">
+                            <i class="fas fa-external-link-alt mr-2 text-xs"></i>故宫博物院
+                        </a></li>
+                        <li><a href="https://www.chnmuseum.cn" class="text-gray-300 hover:text-white transition-colors flex items-center">
+                            <i class="fas fa-external-link-alt mr-2 text-xs"></i>中国国家博物馆
+                        </a></li>
+                        <li><a href="https://www.dh.ac.cn" class="text-gray-300 hover:text-white transition-colors flex items-center">
+                            <i class="fas fa-external-link-alt mr-2 text-xs"></i>敦煌研究院
+                        </a></li>
+                        <li><a href="https://www.kaogu.cn" class="text-gray-300 hover:text-white transition-colors flex items-center">
+                            <i class="fas fa-external-link-alt mr-2 text-xs"></i>中国考古网
+                        </a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors flex items-center">
+                            <i class="fas fa-external-link-alt mr-2 text-xs"></i>西夏学研究院
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 版权信息 -->
+            <div class="border-t border-gray-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 西夏文化网 版权所有 | 宁ICP备2025001234号</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">隐私政策</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">使用条款</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">网站地图</a>
+                        <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">意见反馈</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 用户认证管理类 - 连接数据库版本
+        class AuthManager {
+            constructor() {
+                this.currentUser = null;
+                this.apiBaseUrl = 'http://localhost:5000/api'; // Flask后端地址
+                this.init();
+            }
+
+            init() {
+                // 检查是否有保存的登录状态
+                this.checkSavedLogin();
+                this.updateUI();
+            }
+
+            // 检查保存的登录状态
+            checkSavedLogin() {
+                const savedUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+                const rememberMe = localStorage.getItem('rememberMe') === 'true';
+
+                if (savedUser && rememberMe) {
+                    this.currentUser = savedUser;
+                }
+            }
+
+            // 发送HTTP请求的通用方法
+            async makeRequest(endpoint, options = {}) {
+                try {
+                    const response = await fetch(`${this.apiBaseUrl}${endpoint}`, {
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...options.headers
+                        },
+                        ...options
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.message || `HTTP错误: ${response.status}`);
+                    }
+
+                    return data;
+                } catch (error) {
+                    if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                        throw new Error('无法连接到服务器，请检查网络连接');
+                    }
+                    throw error;
+                }
+            }
+
+            // 验证用户名格式
+            validateUsername(username) {
+                const usernameRegex = /^[a-zA-Z0-9_]{3,20}$/;
+                if (!username) {
+                    return '用户名不能为空';
+                }
+                if (!usernameRegex.test(username)) {
+                    return '用户名长度3-20位，只能包含字母、数字和下划线';
+                }
+                return null;
+            }
+
+            // 验证邮箱格式
+            validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email) {
+                    return '邮箱不能为空';
+                }
+                if (!emailRegex.test(email)) {
+                    return '请输入有效的邮箱地址';
+                }
+                return null;
+            }
+
+            // 验证密码格式
+            validatePassword(password) {
+                if (!password) {
+                    return '密码不能为空';
+                }
+                if (password.length < 6 || password.length > 20) {
+                    return '密码长度必须在6-20位之间';
+                }
+                if (!/(?=.*[a-zA-Z])(?=.*\d)/.test(password)) {
+                    return '密码必须包含字母和数字';
+                }
+                return null;
+            }
+
+            // 用户注册
+            async register(userData) {
+                const { username, email, password } = userData;
+
+                // 前端验证
+                const usernameError = this.validateUsername(username);
+                if (usernameError) throw new Error(usernameError);
+
+                const emailError = this.validateEmail(email);
+                if (emailError) throw new Error(emailError);
+
+                const passwordError = this.validatePassword(password);
+                if (passwordError) throw new Error(passwordError);
+
+                // 发送注册请求到后端
+                const response = await this.makeRequest('/register', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        username: username.trim(),
+                        email: email.trim().toLowerCase(),
+                        password: password
+                    })
+                });
+
+                return response;
+            }
+
+            // 用户登录
+            async login(identifier, password, rememberMe = false) {
+                if (!identifier || !password) {
+                    throw new Error('请输入用户名和密码');
+                }
+
+                // 发送登录请求到后端
+                const response = await this.makeRequest('/login', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        identifier: identifier.trim(),
+                        password: password
+                    })
+                });
+
+                if (response.success && response.user) {
+                    this.currentUser = response.user;
+
+                    // 保存登录状态
+                    if (rememberMe) {
+                        localStorage.setItem('currentUser', JSON.stringify(response.user));
+                        localStorage.setItem('rememberMe', 'true');
+                    } else {
+                        localStorage.removeItem('currentUser');
+                        localStorage.removeItem('rememberMe');
+                    }
+
+                    this.updateUI();
+                }
+
+                return response;
+            }
+
+            // 用户登出
+            logout() {
+                this.currentUser = null;
+                localStorage.removeItem('currentUser');
+                localStorage.removeItem('rememberMe');
+                this.updateUI();
+                showToast('已安全退出登录', 'info');
+            }
+
+            // 找回密码
+            async forgotPassword(email) {
+                const emailError = this.validateEmail(email);
+                if (emailError) throw new Error(emailError);
+
+                // 发送找回密码请求到后端
+                const response = await this.makeRequest('/forgot-password', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        email: email.trim().toLowerCase()
+                    })
+                });
+
+                return response;
+            }
+
+            // 检查用户名是否已存在（可选，用于实时验证）
+            async checkUsernameExists(username) {
+                try {
+                    // 这里可以添加一个专门的检查用户名API端点
+                    // 目前使用注册时的错误响应来判断
+                    return false;
+                } catch (error) {
+                    return false;
+                }
+            }
+
+            // 检查邮箱是否已存在（可选，用于实时验证）
+            async checkEmailExists(email) {
+                try {
+                    // 这里可以添加一个专门的检查邮箱API端点
+                    // 目前使用注册时的错误响应来判断
+                    return false;
+                } catch (error) {
+                    return false;
+                }
+            }
+
+            // 更新UI显示
+            updateUI() {
+                const guestSection = document.getElementById('guestSection');
+                const userLoggedSection = document.getElementById('userLoggedSection');
+                const userDisplayName = document.getElementById('userDisplayName');
+                const dropdownUserName = document.getElementById('dropdownUserName');
+                const dropdownUserEmail = document.getElementById('dropdownUserEmail');
+
+                if (this.currentUser) {
+                    guestSection.classList.add('hidden');
+                    userLoggedSection.classList.remove('hidden');
+                    userDisplayName.textContent = this.currentUser.username;
+                    dropdownUserName.textContent = this.currentUser.username;
+                    dropdownUserEmail.textContent = this.currentUser.email;
+                } else {
+                    guestSection.classList.remove('hidden');
+                    userLoggedSection.classList.add('hidden');
+                }
+            }
+
+            // 获取当前用户
+            getCurrentUser() {
+                return this.currentUser;
+            }
+
+            // 检查是否已登录
+            isLoggedIn() {
+                return this.currentUser !== null;
+            }
+        }
+
+        // Toast 通知系统
+        function showToast(message, type = 'success', duration = 3000) {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+
+            const bgColor = {
+                'success': 'bg-green-500',
+                'error': 'bg-red-500',
+                'info': 'bg-blue-500',
+                'warning': 'bg-yellow-500'
+            }[type] || 'bg-gray-500';
+
+            const icon = {
+                'success': 'fas fa-check-circle',
+                'error': 'fas fa-exclamation-circle',
+                'info': 'fas fa-info-circle',
+                'warning': 'fas fa-exclamation-triangle'
+            }[type] || 'fas fa-info-circle';
+
+            toast.className = `${bgColor} text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-3 fade-in transform translate-x-full opacity-0`;
+            toast.innerHTML = `
+                <i class="${icon}"></i>
+                <span>${message}</span>
+                <button class="ml-2 hover:bg-white/20 rounded p-1" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times text-sm"></i>
+                </button>
+            `;
+
+            toastContainer.appendChild(toast);
+
+            // 动画显示
+            setTimeout(() => {
+                toast.classList.remove('translate-x-full', 'opacity-0');
+                toast.classList.add('translate-x-0', 'opacity-100');
+            }, 100);
+
+            // 自动移除
+            setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => {
+                    if (toast.parentElement) {
+                        toast.remove();
+                    }
+                }, 300);
+            }, duration);
+        }
+
+        // 初始化认证管理器
+        const authManager = new AuthManager();
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 移动端菜单切换
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // 用户下拉菜单
+            const userDropdownBtn = document.getElementById('userDropdownBtn');
+            const userDropdownMenu = document.getElementById('userDropdownMenu');
+
+            if (userDropdownBtn && userDropdownMenu) {
+                userDropdownBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    userDropdownMenu.classList.toggle('hidden');
+                });
+
+                // 点击外部关闭下拉菜单
+                document.addEventListener('click', () => {
+                    userDropdownMenu.classList.add('hidden');
+                });
+
+                userDropdownMenu.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                });
+            }
+
+            // 登出功能
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    authManager.logout();
+                    userDropdownMenu.classList.add('hidden');
+                });
+            }
+
+            // 模态框相关
+            const loginBtn = document.getElementById('loginBtn');
+            const authModal = document.getElementById('authModal');
+            const closeModal = document.getElementById('closeModal');
+
+            // 表单标签页
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const forgotTab = document.getElementById('forgotTab');
+
+            // 表单容器
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+
+            // 表单切换按钮
+            const showRegisterForm = document.getElementById('showRegisterForm');
+            const showLoginForm = document.getElementById('showLoginForm');
+            const showForgotForm = document.getElementById('showForgotForm');
+            const backToLoginForm = document.getElementById('backToLoginForm');
+
+            // 打开模态框
+            if (loginBtn && authModal) {
+                loginBtn.addEventListener('click', () => {
+                    authModal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                    showLoginTab();
+                });
+            }
+
+            // 关闭模态框
+            function closeAuthModal() {
+                authModal.classList.add('hidden');
+                document.body.style.overflow = '';
+                clearFormErrors();
+            }
+
+            if (closeModal) {
+                closeModal.addEventListener('click', closeAuthModal);
+            }
+
+            // 点击模态框外部关闭
+            if (authModal) {
+                authModal.addEventListener('click', (e) => {
+                    if (e.target === authModal) {
+                        closeAuthModal();
+                    }
+                });
+            }
+
+            // 标签页切换函数
+            function showLoginTab() {
+                setActiveTab(loginTab);
+                showForm(loginForm);
+            }
+
+            function showRegisterTab() {
+                setActiveTab(registerTab);
+                showForm(registerForm);
+            }
+
+            function showForgotTab() {
+                setActiveTab(forgotTab);
+                showForm(forgotPasswordForm);
+            }
+
+            function setActiveTab(activeTab) {
+                [loginTab, registerTab, forgotTab].forEach(tab => {
+                    tab.classList.remove('bg-primary', 'text-white');
+                    tab.classList.add('bg-gray-100', 'text-accent');
+                });
+                activeTab.classList.add('bg-primary', 'text-white');
+                activeTab.classList.remove('bg-gray-100', 'text-accent');
+            }
+
+            function showForm(activeForm) {
+                [loginForm, registerForm, forgotPasswordForm].forEach(form => {
+                    form.classList.add('hidden');
+                });
+                activeForm.classList.remove('hidden');
+                clearFormErrors();
+            }
+
+            // 标签页事件监听
+            if (loginTab) loginTab.addEventListener('click', showLoginTab);
+            if (registerTab) registerTab.addEventListener('click', showRegisterTab);
+            if (forgotTab) forgotTab.addEventListener('click', showForgotTab);
+
+            // 表单切换按钮事件
+            if (showRegisterForm) showRegisterForm.addEventListener('click', showRegisterTab);
+            if (showLoginForm) showLoginForm.addEventListener('click', showLoginTab);
+            if (showForgotForm) showForgotForm.addEventListener('click', showForgotTab);
+            if (backToLoginForm) backToLoginForm.addEventListener('click', showLoginTab);
+
+            // 密码可见性切换
+            function setupPasswordToggle(toggleBtn, passwordInput) {
+                if (toggleBtn && passwordInput) {
+                    toggleBtn.addEventListener('click', () => {
+                        const isPassword = passwordInput.type === 'password';
+                        passwordInput.type = isPassword ? 'text' : 'password';
+                        const icon = toggleBtn.querySelector('i');
+                        icon.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+                    });
+                }
+            }
+
+            setupPasswordToggle(
+                document.getElementById('toggleLoginPassword'),
+                document.getElementById('loginPassword')
+            );
+            setupPasswordToggle(
+                document.getElementById('toggleRegisterPassword'),
+                document.getElementById('registerPassword')
+            );
+            setupPasswordToggle(
+                document.getElementById('toggleRegisterConfirmPassword'),
+                document.getElementById('registerConfirmPassword')
+            );
+
+            // 表单验证辅助函数
+            function showFieldError(fieldId, message) {
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const inputElement = document.getElementById(fieldId);
+
+                if (errorElement && inputElement) {
+                    errorElement.textContent = message;
+                    errorElement.classList.remove('hidden');
+                    inputElement.classList.add('border-red-500');
+                    inputElement.parentElement.classList.add('shake');
+
+                    setTimeout(() => {
+                        inputElement.parentElement.classList.remove('shake');
+                    }, 500);
+                }
+            }
+
+            function clearFieldError(fieldId) {
+                const errorElement = document.getElementById(fieldId + 'Error');
+                const inputElement = document.getElementById(fieldId);
+
+                if (errorElement && inputElement) {
+                    errorElement.classList.add('hidden');
+                    inputElement.classList.remove('border-red-500');
+                }
+            }
+
+            function clearFormErrors() {
+                const errorElements = document.querySelectorAll('[id$="Error"]');
+                const inputElements = document.querySelectorAll('input');
+
+                errorElements.forEach(el => el.classList.add('hidden'));
+                inputElements.forEach(el => el.classList.remove('border-red-500'));
+            }
+
+            // 实时验证
+            function setupRealTimeValidation() {
+                const registerUsername = document.getElementById('registerUsername');
+                const registerEmail = document.getElementById('registerEmail');
+                const registerPassword = document.getElementById('registerPassword');
+                const registerConfirmPassword = document.getElementById('registerConfirmPassword');
+
+                if (registerUsername) {
+                    registerUsername.addEventListener('blur', () => {
+                        const error = authManager.validateUsername(registerUsername.value);
+                        if (error) {
+                            showFieldError('registerUsername', error);
+                        } else {
+                            clearFieldError('registerUsername');
+                        }
+                    });
+                }
+
+                if (registerEmail) {
+                    registerEmail.addEventListener('blur', () => {
+                        const error = authManager.validateEmail(registerEmail.value);
+                        if (error) {
+                            showFieldError('registerEmail', error);
+                        } else {
+                            clearFieldError('registerEmail');
+                        }
+                    });
+                }
+
+                if (registerPassword) {
+                    registerPassword.addEventListener('blur', () => {
+                        const error = authManager.validatePassword(registerPassword.value);
+                        if (error) {
+                            showFieldError('registerPassword', error);
+                        } else {
+                            clearFieldError('registerPassword');
+                        }
+
+                        // 同时检查确认密码
+                        if (registerConfirmPassword.value && registerPassword.value !== registerConfirmPassword.value) {
+                            showFieldError('registerConfirmPassword', '两次输入的密码不一致');
+                        } else if (registerConfirmPassword.value) {
+                            clearFieldError('registerConfirmPassword');
+                        }
+                    });
+                }
+
+                if (registerConfirmPassword) {
+                    registerConfirmPassword.addEventListener('blur', () => {
+                        if (registerPassword.value !== registerConfirmPassword.value) {
+                            showFieldError('registerConfirmPassword', '两次输入的密码不一致');
+                        } else {
+                            clearFieldError('registerConfirmPassword');
+                        }
+                    });
+                }
+            }
+
+            setupRealTimeValidation();
+
+            // 登录表单提交
+            const loginFormElement = document.getElementById('loginFormElement');
+            if (loginFormElement) {
+                loginFormElement.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const submitBtn = document.getElementById('loginSubmitBtn');
+                    const spinner = document.getElementById('loginSpinner');
+                    const username = document.getElementById('loginUsername').value;
+                    const password = document.getElementById('loginPassword').value;
+                    const rememberMe = document.getElementById('rememberMe').checked;
+
+                    // 显示加载状态
+                    submitBtn.disabled = true;
+                    spinner.classList.remove('hidden');
+
+                    try {
+                        const result = await authManager.login(username, password, rememberMe);
+                        showToast(result.message, 'success');
+                        closeAuthModal();
+                    } catch (error) {
+                        showToast(error.message, 'error');
+                        showFieldError('loginUsername', '');
+                        showFieldError('loginPassword', error.message);
+                    } finally {
+                        submitBtn.disabled = false;
+                        spinner.classList.add('hidden');
+                    }
+                });
+            }
+
+            // 注册表单提交
+            const registerFormElement = document.getElementById('registerFormElement');
+            if (registerFormElement) {
+                registerFormElement.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const submitBtn = document.getElementById('registerSubmitBtn');
+                    const spinner = document.getElementById('registerSpinner');
+                    const username = document.getElementById('registerUsername').value;
+                    const email = document.getElementById('registerEmail').value;
+                    const password = document.getElementById('registerPassword').value;
+                    const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                    const agreeTerms = document.getElementById('agreeTerms').checked;
+
+                    // 验证条款同意
+                    if (!agreeTerms) {
+                        showToast('请先同意用户协议和隐私政策', 'error');
+                        return;
+                    }
+
+                    // 验证密码确认
+                    if (password !== confirmPassword) {
+                        showFieldError('registerConfirmPassword', '两次输入的密码不一致');
+                        return;
+                    }
+
+                    // 显示加载状态
+                    submitBtn.disabled = true;
+                    spinner.classList.remove('hidden');
+
+                    try {
+                        const result = await authManager.register({ username, email, password });
+                        showToast(result.message, 'success');
+
+                        // 注册成功后自动登录
+                        setTimeout(async () => {
+                            try {
+                                await authManager.login(username, password, false);
+                                closeAuthModal();
+                            } catch (error) {
+                                showToast('注册成功，请重新登录', 'info');
+                                showLoginTab();
+                            }
+                        }, 1000);
+                    } catch (error) {
+                        showToast(error.message, 'error');
+
+                        // 根据错误类型显示具体字段错误
+                        if (error.message.includes('用户名')) {
+                            showFieldError('registerUsername', error.message);
+                        } else if (error.message.includes('邮箱')) {
+                            showFieldError('registerEmail', error.message);
+                        } else if (error.message.includes('密码')) {
+                            showFieldError('registerPassword', error.message);
+                        }
+                    } finally {
+                        submitBtn.disabled = false;
+                        spinner.classList.add('hidden');
+                    }
+                });
+            }
+
+            // 找回密码表单提交
+            const forgotPasswordFormElement = document.getElementById('forgotPasswordFormElement');
+            if (forgotPasswordFormElement) {
+                forgotPasswordFormElement.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const submitBtn = document.getElementById('forgotSubmitBtn');
+                    const spinner = document.getElementById('forgotSpinner');
+                    const email = document.getElementById('forgotEmail').value;
+
+                    // 显示加载状态
+                    submitBtn.disabled = true;
+                    spinner.classList.remove('hidden');
+
+                    try {
+                        const result = await authManager.forgotPassword(email);
+                        showToast(result.message, 'success');
+
+                        // 重置成功后切换到登录页面
+                        setTimeout(() => {
+                            showLoginTab();
+                        }, 1500);
+                    } catch (error) {
+                        showToast(error.message, 'error');
+                        showFieldError('forgotEmail', error.message);
+                    } finally {
+                        submitBtn.disabled = false;
+                        spinner.classList.add('hidden');
+                    }
+                });
+            }
+
+            // 轮播图功能
+            const carouselItems = document.querySelectorAll('.carousel-item');
+            const prevSlide = document.getElementById('prevSlide');
+            const nextSlide = document.getElementById('nextSlide');
+            const carouselDots = document.querySelectorAll('.carousel-dot');
+            let currentSlide = 0;
+            let slideInterval;
+
+            function showSlide(index) {
+                if (carouselItems.length === 0) return;
+
+                carouselItems.forEach((item, i) => {
+                    item.style.opacity = i === index ? '1' : '0';
+                });
+
+                carouselDots.forEach((dot, i) => {
+                    dot.style.opacity = i === index ? '1' : '0.5';
+                });
+
+                currentSlide = index;
+            }
+
+            function nextSlideFunc() {
+                showSlide((currentSlide + 1) % carouselItems.length);
+            }
+
+            function prevSlideFunc() {
+                showSlide((currentSlide - 1 + carouselItems.length) % carouselItems.length);
+            }
+
+            // 初始化轮播图
+            if (carouselItems.length > 0) {
+                showSlide(0);
+
+                // 自动轮播
+                function startSlideInterval() {
+                    slideInterval = setInterval(nextSlideFunc, 5000);
+                }
+
+                startSlideInterval();
+
+                // 点击按钮切换轮播图
+                if (prevSlide) {
+                    prevSlide.addEventListener('click', () => {
+                        clearInterval(slideInterval);
+                        prevSlideFunc();
+                        startSlideInterval();
+                    });
+                }
+
+                if (nextSlide) {
+                    nextSlide.addEventListener('click', () => {
+                        clearInterval(slideInterval);
+                        nextSlideFunc();
+                        startSlideInterval();
+                    });
+                }
+
+                // 点击指示点切换轮播图
+                carouselDots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        clearInterval(slideInterval);
+                        showSlide(index);
+                        startSlideInterval();
+                    });
+                });
+            }
+
+            // 返回顶部按钮
+            const backToTopBtn = document.getElementById('backToTop');
+
+            if (backToTopBtn) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 300) {
+                        backToTopBtn.classList.remove('opacity-0', 'invisible');
+                        backToTopBtn.classList.add('opacity-100', 'visible');
+                    } else {
+                        backToTopBtn.classList.add('opacity-0', 'invisible');
+                        backToTopBtn.classList.remove('opacity-100', 'visible');
+                    }
+                });
+
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+
+            // 导航栏滚动效果
+            const header = document.querySelector('header');
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    if (window.pageYOffset > 50) {
+                        header.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                    } else {
+                        header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                    }
+                });
+            }
+
+            // 搜索功能
+            const searchInputs = document.querySelectorAll('input[placeholder*="搜索"]');
+            searchInputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        const searchTerm = this.value.trim();
+                        if (searchTerm) {
+                            showToast(`搜索功能开发中... 搜索词: "${searchTerm}"`, 'info');
+                        }
+                    }
+                });
+            });
+
+            // ESC键关闭模态框
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !authModal.classList.contains('hidden')) {
+                    closeAuthModal();
+                }
+            });
+
+            // 欢迎消息（仅在首次访问时显示）
+            if (!localStorage.getItem('hasVisited')) {
+                setTimeout(() => {
+                    showToast('欢迎来到西夏文化网！探索千年文明的奥秘', 'info', 5000);
+                    localStorage.setItem('hasVisited', 'true');
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

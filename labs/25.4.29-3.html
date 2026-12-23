@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>简易计算器</title>
+</head>
+<body>
+    <div id="display">
+        欢迎使用简易计算器：<br>
+        1. 加法运算；<br>
+        2. 减法运算；<br>
+        3. 乘法运算；<br>
+        4. 除法运算；<br>
+        5. 退出；<br>
+        请输入您的选项：<br>
+        <input type="text" id="optionInput">
+        <button id="confirmBtn">确定</button>
+        <button id="cancelBtn">取消</button>
+    </div>
+    <script>
+        // 绑定确定按钮的点击事件
+        document.getElementById('confirmBtn').addEventListener('click', function() {
+            const option = document.getElementById('optionInput').value;
+            let num1, num2;
+
+            switch(option) {
+                case '1': // 加法
+                    num1 = parseFloat(prompt('请输入第一个数：'));
+                    num2 = parseFloat(prompt('请输入第二个数：'));
+                    alert(`结果：${num1 + num2}`);
+                    break;
+                case '2': // 减法
+                    num1 = parseFloat(prompt('请输入第一个数：'));
+                    num2 = parseFloat(prompt('请输入第二个数：'));
+                    alert(`结果：${num1 - num2}`);
+                    break;
+                case '3': // 乘法
+                    num1 = parseFloat(prompt('请输入第一个数：'));
+                    num2 = parseFloat(prompt('请输入第二个数：'));
+                    alert(`结果：${num1 * num2}`);
+                    break;
+                case '4': // 除法
+                    num1 = parseFloat(prompt('请输入第一个数：'));
+                    num2 = parseFloat(prompt('请输入第二个数：'));
+                    if (num2 === 0) {
+                        alert('除数不能为0！');
+                    } else {
+                        alert(`结果：${num1 / num2}`);
+                    }
+                    break;
+                case '5': // 退出
+                    alert('退出计算器！');
+                    break;
+                default:
+                    alert('无效的选项，请重新输入！');
+            }
+        });
+
+        // 绑定取消按钮的点击事件，清空输入框
+        document.getElementById('cancelBtn').addEventListener('click', function() {
+            document.getElementById('optionInput').value = '';
+        });
+    </script>
+</body>
+</html>
