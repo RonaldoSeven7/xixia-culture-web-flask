@@ -17,3 +17,19 @@
 - 补充 `requirements.txt` 与 MySQL 建表 SQL 脚本。
 - 整理静态资源目录规范并将 Flask 模板迁入标准 `templates/` 目录。
 - 增加 `.env.example` 与基础注册/登录接口测试。
+
+## 最小数据库表结构示例
+
+基于 `app/app.py` 字段推导的最小建表参考（请在本地 MySQL 中执行）：
+
+```sql
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(64) NOT NULL UNIQUE,
+  email VARCHAR(128) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at DATETIME NOT NULL
+);
+```
+
+- **展示材料待补充**：本地启动后的主要页面截图。
