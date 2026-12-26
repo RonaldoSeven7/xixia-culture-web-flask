@@ -1,26 +1,24 @@
-# Western Xia (Xixia) Culture Web App (Flask + MySQL)
+# Cultural Heritage Web Prototype（Flask + MySQL）
 
-西夏文化主题 Web 全栈课程大作业与平时 HTML 练习归集。
+基于 Python Flask 与 MySQL 构建的文化遗产主题 Web 应用原型，包含多页面静态前端模板与基础用户认证接口（`bcrypt` 哈希）。
+
+> **English Overview**: A lightweight Flask + MySQL web application prototype (`app/app.py`, 125 SLOC) paired with multi-page cultural heritage HTML templates and standalone frontend layout prototypes (`labs/`).
 
 ## 目录结构
 
-- `app/`：Flask 后端入口（`app.py`）与多页面前端模板（历史、艺术、文物、文字、资讯等）
-- `labs/`：Web 前端课程平时 HTML/CSS 练习页面
+- `app/`：Flask 后端入口（`app.py`）与 7 个主题页面模板（`index`、`history`、`art`、`artifacts`、`explore`、`news`、`writing`）
+- `labs/`：独立 HTML/CSS 前端布局与组件练习模板
 
-## 运行与配置说明
+## 安装与运行
 
-- 本仓库**不包含**本地图片与讲解视频资源。
-- 数据库密码已改为从环境变量读取：启动前请设置 `MYSQL_PASSWORD`（默认占位符 `'your_mysql_password'`）。
+```bash
+pip install -r requirements.txt
+# 通过环境变量配置本地 MySQL 密码（Windows PowerShell 示例）
+$env:MYSQL_PASSWORD = "your_mysql_password"
+python app/app.py
+```
 
-## 后续展望
-
-- 补充 `requirements.txt` 与 MySQL 建表 SQL 脚本。
-- 整理静态资源目录规范并将 Flask 模板迁入标准 `templates/` 目录。
-- 增加 `.env.example` 与基础注册/登录接口测试。
-
-## 最小数据库表结构示例
-
-基于 `app/app.py` 字段推导的最小建表参考（请在本地 MySQL 中执行）：
+## 最小数据库表结构参考
 
 ```sql
 CREATE TABLE IF NOT EXISTS users (
@@ -32,4 +30,7 @@ CREATE TABLE IF NOT EXISTS users (
 );
 ```
 
-- **展示材料待补充**：本地启动后的主要页面截图。
+## 已知局限与后续展望
+
+- 本仓库**不包含**本地图片与视频资源；默认仅提供基础注册/登录路由与静态模板展示。
+- 后续展望：将 HTML 模板迁入 Flask 标准 `templates/` 目录、补全 `.env.example` 与基础接口测试。
